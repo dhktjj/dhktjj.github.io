@@ -6395,6 +6395,7 @@ body.page-index .footer-links .owner-link:hover {
 
   body.page-index .extra-fee-list strong {
     white-space: normal;
+    text-align: left;
   }
 
   body.page-index .result-actions {
@@ -6413,21 +6414,25 @@ body.page-index .footer-links .owner-link:hover {
   }
 
   body.page-index .calc-sticky-inner {
-    gap: 10px;
+    gap: 8px;
   }
 
   body.page-index .calc-sticky-label {
-    font-size: 10px;
+    font-size: 9.5px;
     letter-spacing: 0.14em;
   }
 
   body.page-index .calc-sticky-price {
-    font-size: 15.5px;
+    font-size: 13.5px;
+  }
+
+  body.page-index .calc-sticky-actions {
+    gap: 6px;
   }
 
   body.page-index .calc-sticky-actions .btn {
-    padding: 11px 12px;
-    font-size: 13px;
+    padding: 10px 9px;
+    font-size: 12.5px;
   }
 
   body.page-index .footer-links .owner-link {
