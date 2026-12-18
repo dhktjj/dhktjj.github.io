@@ -191,6 +191,79 @@
             </div>
             <p class="form-hint" style="margin-top: 10px;">입력 내용은 이 기기에 자동 저장됩니다. ‘문자로 바로 보내기’는 연락처를 입력해야 열립니다.</p>
           </div>
+
+          <!-- 5. 시공 일정 달력 관리 (사장님 전용) -->
+          <div class="panel owner-only schedule-admin" id="scheduleAdminPanel">
+            <h2 class="panel-title"><span aria-hidden="true">📅</span> 시공 일정 달력 관리 <span class="owner-badge">(사장님 전용)</span></h2>
+            <p class="form-hint" style="margin-bottom: 10px;">달력에서 날짜를 클릭하면 <strong>시공 불가(마감)</strong> ↔ <strong>시공 가능</strong>이 바뀝니다. 지난 날짜는 바꿀 수 없습니다.</p>
+
+            <div class="cal-weekday-settings">
+              <span class="cal-setting-label">매주 마감 요일</span>
+              <div class="weekday-chips" id="adminWeekdayChips">
+                <label class="weekday-chip"><input type="checkbox" value="0" /><span>일</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="1" /><span>월</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="2" /><span>화</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="3" /><span>수</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="4" /><span>목</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="5" /><span>금</span></label>
+                <label class="weekday-chip"><input type="checkbox" value="6" /><span>토</span></label>
+              </div>
+            </div>
+
+            <div class="cal-widget cal-widget-admin" id="adminCal" aria-label="사장님 전용 시공 일정 달력">
+              <div class="cal-head">
+                <button type="button" class="cal-nav" id="adminCalPrev" aria-label="이전 달 보기">‹</button>
+                <div class="cal-month" id="adminCalMonth" aria-live="polite">-</div>
+                <button type="button" class="cal-nav" id="adminCalNext" aria-label="다음 달 보기">›</button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+              </div>
+              <div class="cal-grid" id="adminCalGrid"></div>
+              <div class="cal-foot">
+                <div class="cal-legend" aria-hidden="true">
+                  <span><i class="cal-dot dot-ok"></i>시공 가능</span>
+                  <span><i class="cal-dot dot-off"></i>시공 불가(마감)</span>
+                  <span><i class="cal-dot dot-week"></i>매주 마감 요일</span>
+                </div>
+                <div class="cal-selected-row">
+                  <span class="cal-selected is-empty" id="adminCalInfo">달력 정보를 불러오는 중...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="adminScheduleNote">달력 안내 문구 (고객 화면에 표시)</label>
+              <input type="text" id="adminScheduleNote" placeholder="시공 불가능한 날짜는 흐리게 표시되며 선택할 수 없습니다." autocomplete="off" />
+            </div>
+
+            <p class="schedule-status" id="adminDirtyStatus" role="status">변경사항이 없습니다.</p>
+
+            <div class="schedule-token-box">
+              <details class="schedule-guide">
+                <summary>GitHub 토큰은 어떻게 준비하나요?</summary>
+                <p style="margin-top: 6px;">GitHub → Settings → Developer settings → Personal access tokens 에서 이 저장소(<strong>dhktjj/dhktjj.github.io</strong>)의 <strong>Contents: Read and write</strong> 권한이 있는 토큰을 만들어 아래에 붙여넣으면 됩니다. 토큰은 이 브라우저(localStorage)에만 저장되며 사이트에는 올라가지 않습니다.</p>
+              </details>
+              <div class="form-field" style="margin-top: 10px;">
+                <label for="adminGhToken">GitHub 토큰 (이 브라우저에만 저장)</label>
+                <input type="password" id="adminGhToken" placeholder="ghp_... 또는 github_pat_..." autocomplete="off" />
+              </div>
+              <div class="schedule-actions">
+                <button type="button" class="btn btn-secondary" id="adminSaveTokenBtn">토큰 저장</button>
+                <button type="button" class="btn btn-ghost" id="adminClearTokenBtn">토큰 삭제</button>
+              </div>
+              <p class="form-hint" id="adminTokenStatus" style="margin-top: 6px;"></p>
+            </div>
+
+            <div class="schedule-actions">
+              <button type="button" class="btn btn-primary" id="adminPublishBtn">사이트에 바로 반영하기</button>
+              <button type="button" class="btn btn-brown" id="adminDownloadBtn">schedule.json 내려받기</button>
+              <button type="button" class="btn btn-ghost" id="adminCopyDatesBtn">변경 내용 복사</button>
+            </div>
+
+            <p class="schedule-status" id="adminPublishStatus" role="status"></p>
+            <p class="form-hint" id="adminFallbackGuide" style="margin-top: 8px;">GitHub 토큰이 없을 때는 <strong>schedule.json 내려받기</strong>로 파일을 받아 저장소에 올리거나, <strong>변경 내용 복사</strong>를 눌러 구름이에게 날짜를 말씀해 주세요.</p>
+          </div>
         </section>
 
         <!-- ===================== 견적서 시트 (미리보기 겸 고객용 뷰) ===================== -->
@@ -235,6 +308,7 @@
     };
 
     const DEFAULT_NOTES =
+      '• 펜트리, 드레스룸 제외 견적입니다. 펜트리, 드레스룸 크기에 따라 금액이 추가되며, 기존의 시스템장 탈거 및 설치 시 각 10만원의 금액이 추가됩니다.\n' +
       '• 본 견적서는 현장 상태와 벽지 등급에 따라 일부 조정될 수 있습니다.\n' +
       '• 견적 유효기간: 발급일로부터 14일\n' +
       '• A/S 안내: 시공 완료일로부터 1년 이내 하자(들뜸·이음매 등)는 무상 보수해 드립니다. (사용자 과실 제외)\n' +
@@ -800,6 +874,404 @@
       showToast('새 견적서를 시작합니다.');
     });
 
+    /* =========================================================
+       시공 일정 달력 관리 (사장님 전용)
+       - schedule.json 을 불러와 날짜별 시공 불가(마감)를 편집
+       - GitHub 토큰(localStorage)이 있으면 Contents API 로 바로 커밋
+       ========================================================= */
+    const SCHEDULE_FILE = 'schedule.json';
+    const SCHEDULE_GH_OWNER = 'dhktjj';
+    const SCHEDULE_GH_REPO = 'dhktjj.github.io';
+    const SCHEDULE_GH_BRANCH = 'main';
+    const SCHEDULE_GH_TOKEN_KEY = 'jipsuni-gh-token-v1';
+    const SCHEDULE_DEFAULT_CAL_NOTE = '시공 불가능한 날짜는 흐리게 표시되며 선택할 수 없습니다.';
+    const ADMIN_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+    const adminSchedule = {
+      unavailableDates: [],
+      closedWeekdays: [],
+      note: SCHEDULE_DEFAULT_CAL_NOTE
+    };
+    let adminSavedSnapshot = '';
+    let adminViewYear = 0;
+    let adminViewMonth = 0;
+    let adminScheduleLoaded = false;
+
+    function adminCloneSchedule() {
+      return {
+        unavailableDates: adminSchedule.unavailableDates.slice().sort(),
+        closedWeekdays: adminSchedule.closedWeekdays.slice().sort(function (a, b) { return a - b; }),
+        note: adminSchedule.note || SCHEDULE_DEFAULT_CAL_NOTE
+      };
+    }
+
+    function adminNormalizeSchedule(data) {
+      const out = { unavailableDates: [], closedWeekdays: [], note: SCHEDULE_DEFAULT_CAL_NOTE };
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.unavailableDates)) {
+          const seen = {};
+          data.unavailableDates.forEach(function (v) {
+            if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !seen[v]) {
+              seen[v] = true;
+              out.unavailableDates.push(v);
+            }
+          });
+          out.unavailableDates.sort();
+        }
+        if (Array.isArray(data.closedWeekdays)) {
+          data.closedWeekdays.forEach(function (v) {
+            const n = Number(v);
+            if (isFinite(n) && n >= 0 && n <= 6 && Math.floor(n) === n && out.closedWeekdays.indexOf(n) === -1) {
+              out.closedWeekdays.push(n);
+            }
+          });
+          out.closedWeekdays.sort(function (a, b) { return a - b; });
+        }
+        if (typeof data.note === 'string' && data.note.trim()) out.note = data.note.trim();
+      }
+      return out;
+    }
+
+    function adminScheduleJsonText() {
+      return JSON.stringify(adminCloneSchedule(), null, 2) + '\n';
+    }
+
+    function adminUpdateDirtyStatus() {
+      const box = $('adminDirtyStatus');
+      if (!box) return;
+      const current = adminScheduleJsonText();
+      if (current === adminSavedSnapshot) {
+        box.textContent = '변경사항이 없습니다.';
+        box.classList.remove('is-dirty');
+      } else {
+        box.textContent = '저장되지 않은 변경사항이 있습니다. ‘사이트에 바로 반영하기’를 누르면 고객 달력에 반영됩니다.';
+        box.classList.add('is-dirty');
+      }
+    }
+
+    function adminSyncControls() {
+      const noteEl = $('adminScheduleNote');
+      if (noteEl && document.activeElement !== noteEl) {
+        noteEl.value = adminSchedule.note || SCHEDULE_DEFAULT_CAL_NOTE;
+      }
+      document.querySelectorAll('#adminWeekdayChips input[type="checkbox"]').forEach(function (cb) {
+        cb.checked = adminSchedule.closedWeekdays.indexOf(Number(cb.value)) !== -1;
+      });
+    }
+
+    function adminUpdateCalendarInfo() {
+      const info = $('adminCalInfo');
+      if (!info) return;
+      const count = adminSchedule.unavailableDates.length;
+      const closed = adminSchedule.closedWeekdays.map(function (n) { return ADMIN_WEEKDAYS[n] + '요일'; }).join(', ');
+      const parts = ['마감 지정 ' + count + '일'];
+      if (closed) parts.push('매주 마감: ' + closed);
+      info.textContent = parts.join(' · ');
+      info.classList.remove('is-empty');
+    }
+
+    function renderAdminCalendar() {
+      const grid = $('adminCalGrid');
+      const monthLabel = $('adminCalMonth');
+      if (!grid || !monthLabel) return;
+
+      const today = todayISO();
+      monthLabel.textContent = adminViewYear + '년 ' + adminViewMonth + '월';
+
+      grid.innerHTML = '';
+      const firstDow = new Date(adminViewYear, adminViewMonth - 1, 1).getDay();
+      const daysInMonth = new Date(adminViewYear, adminViewMonth, 0).getDate();
+
+      for (let i = 0; i < firstDow; i++) {
+        const blank = document.createElement('span');
+        blank.className = 'cal-empty';
+        blank.setAttribute('aria-hidden', 'true');
+        grid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = adminViewYear + '-' + String(adminViewMonth).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const dow = new Date(adminViewYear, adminViewMonth - 1, d).getDay();
+        const past = iso < today;
+        const marked = adminSchedule.unavailableDates.indexOf(iso) !== -1;
+        const weekClosed = adminSchedule.closedWeekdays.indexOf(dow) !== -1;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        if (past) btn.classList.add('is-past', 'is-disabled');
+        if (iso === today) btn.classList.add('is-today');
+        if (!past && weekClosed) btn.classList.add('is-week-closed');
+        if (!past && marked) btn.classList.add('is-unavailable');
+
+        const num = document.createElement('span');
+        num.className = 'cal-day-num';
+        num.textContent = String(d);
+        btn.appendChild(num);
+
+        let tagText = '';
+        if (!past && weekClosed) tagText = '매주';
+        else if (!past && marked) tagText = '마감';
+        if (tagText) {
+          const tag = document.createElement('span');
+          tag.className = 'cal-day-tag';
+          tag.textContent = tagText;
+          btn.appendChild(tag);
+        }
+
+        if (past) {
+          btn.disabled = true;
+          btn.setAttribute('aria-disabled', 'true');
+          btn.setAttribute('aria-label', adminViewMonth + '월 ' + d + '일 ' + ADMIN_WEEKDAYS[dow] + '요일 · 지난 날짜');
+        } else if (weekClosed) {
+          btn.disabled = true;
+          btn.setAttribute('aria-disabled', 'true');
+          btn.setAttribute('aria-label', adminViewMonth + '월 ' + d + '일 ' + ADMIN_WEEKDAYS[dow] + '요일 · 매주 마감 요일 (요일 설정에서 변경)');
+        } else {
+          btn.setAttribute('aria-label', adminViewMonth + '월 ' + d + '일 ' + ADMIN_WEEKDAYS[dow] + '요일 · ' + (marked ? '시공 불가(마감), 클릭하면 시공 가능으로 변경' : '시공 가능, 클릭하면 시공 불가(마감)로 변경'));
+          btn.addEventListener('click', function () {
+            const idx = adminSchedule.unavailableDates.indexOf(iso);
+            if (idx === -1) adminSchedule.unavailableDates.push(iso);
+            else adminSchedule.unavailableDates.splice(idx, 1);
+            adminSchedule.unavailableDates.sort();
+            renderAdminCalendar();
+            adminUpdateDirtyStatus();
+          });
+        }
+        grid.appendChild(btn);
+      }
+
+      adminUpdateCalendarInfo();
+    }
+
+    function setAdminPublishStatus(msg, tone) {
+      const box = $('adminPublishStatus');
+      if (!box) return;
+      box.textContent = msg || '';
+      box.classList.remove('is-ok', 'is-error');
+      if (tone === 'ok') box.classList.add('is-ok');
+      if (tone === 'error') box.classList.add('is-error');
+    }
+
+    function setAdminTokenStatus(msg) {
+      const box = $('adminTokenStatus');
+      if (box) box.textContent = msg || '';
+    }
+
+    function adminLoadSchedule() {
+      return fetch(SCHEDULE_FILE + '?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          const norm = adminNormalizeSchedule(data);
+          adminSchedule.unavailableDates = norm.unavailableDates;
+          adminSchedule.closedWeekdays = norm.closedWeekdays;
+          adminSchedule.note = norm.note;
+          adminSavedSnapshot = adminScheduleJsonText();
+          adminScheduleLoaded = true;
+          adminSyncControls();
+          renderAdminCalendar();
+          adminUpdateDirtyStatus();
+        })
+        .catch(function (err) {
+          adminScheduleLoaded = false;
+          adminSavedSnapshot = adminScheduleJsonText();
+          setAdminPublishStatus('schedule.json을 불러오지 못했습니다 (' + err.message + '). 새로고침 후 다시 시도해 주세요.', 'error');
+          adminSyncControls();
+          renderAdminCalendar();
+          adminUpdateDirtyStatus();
+        });
+    }
+
+    function adminGetToken() {
+      try { return (localStorage.getItem(SCHEDULE_GH_TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+
+    function adminInitTokenUi() {
+      const input = $('adminGhToken');
+      const token = adminGetToken();
+      if (input && token) input.value = token;
+      setAdminTokenStatus(token ? '저장된 GitHub 토큰이 이 브라우저에 있습니다.' : '저장된 GitHub 토큰이 없습니다.');
+    }
+
+    function b64StandardUnicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    async function adminGhError(res) {
+      let detail = res.statusText || ('HTTP ' + res.status);
+      try {
+        const j = await res.json();
+        if (j && j.message) detail = j.message;
+      } catch (e) {}
+      if (res.status === 401) return detail + ' — 토큰이 올바른지 확인해 주세요.';
+      if (res.status === 403) return detail + ' — 토큰에 Contents 읽기/쓰기 권한이 있는지 확인해 주세요.';
+      if (res.status === 404) return detail + ' — 저장소나 파일 경로를 확인해 주세요.';
+      return detail;
+    }
+
+    async function adminPublishSchedule() {
+      const input = $('adminGhToken');
+      let token = adminGetToken();
+      if (!token && input && input.value.trim()) {
+        token = input.value.trim();
+        try { localStorage.setItem(SCHEDULE_GH_TOKEN_KEY, token); } catch (e) {}
+        setAdminTokenStatus('저장된 GitHub 토큰이 이 브라우저에 있습니다.');
+      }
+      if (!token) {
+        setAdminPublishStatus('GitHub 토큰이 없습니다. 토큰을 저장한 뒤 다시 시도하거나, ‘schedule.json 내려받기’로 파일을 받아 저장소에 올리거나 ‘변경 내용 복사’로 구름이에게 날짜를 전달해 주세요.', 'error');
+        return;
+      }
+      if (!adminScheduleLoaded) {
+        setAdminPublishStatus('schedule.json을 불러오지 못한 상태라 반영할 수 없습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.', 'error');
+        return;
+      }
+
+      const btn = $('adminPublishBtn');
+      if (btn) btn.disabled = true;
+      setAdminPublishStatus('GitHub에 반영하는 중...');
+
+      const apiUrl = 'https://api.github.com/repos/' + SCHEDULE_GH_OWNER + '/' + SCHEDULE_GH_REPO + '/contents/' + SCHEDULE_FILE;
+      try {
+        let sha = null;
+        const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(SCHEDULE_GH_BRANCH) + '&ts=' + Date.now(), {
+          headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (getRes.status === 200) {
+          const meta = await getRes.json();
+          sha = meta.sha || null;
+        } else if (getRes.status !== 404) {
+          throw new Error(await adminGhError(getRes));
+        }
+
+        const payload = {
+          message: 'Update schedule.json (시공 가능 일정 수정)',
+          content: b64StandardUnicode(adminScheduleJsonText()),
+          branch: SCHEDULE_GH_BRANCH
+        };
+        if (sha) payload.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: 'Bearer ' + token,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) throw new Error(await adminGhError(putRes));
+        await putRes.json();
+
+        adminSavedSnapshot = adminScheduleJsonText();
+        adminUpdateDirtyStatus();
+        setAdminPublishStatus('✅ 사이트에 반영했습니다. GitHub Pages에 적용되기까지 보통 1~2분 걸립니다.', 'ok');
+        showToast('시공 일정이 사이트에 반영되었습니다.');
+      } catch (err) {
+        setAdminPublishStatus('반영하지 못했습니다: ' + (err && err.message ? err.message : err), 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function adminDownloadSchedule() {
+      const blob = new Blob([adminScheduleJsonText()], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = SCHEDULE_FILE;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast('schedule.json 파일을 내려받았습니다.');
+    }
+
+    function adminCopyChangeText() {
+      const s = adminCloneSchedule();
+      const closed = s.closedWeekdays.map(function (n) { return ADMIN_WEEKDAYS[n] + '요일'; }).join(', ');
+      const text = [
+        '[집순이도배 시공 일정 변경 요청]',
+        '• 시공 불가(마감) 날짜: ' + (s.unavailableDates.length ? s.unavailableDates.join(', ') : '없음'),
+        '• 매주 마감 요일: ' + (closed || '없음'),
+        '• 달력 안내 문구: ' + s.note,
+        '위 내용으로 https://dhktjj.github.io/schedule.json 을 업데이트해 주세요.'
+      ].join('\n');
+      copyText(text, '변경 내용이 복사되었습니다. 구름이에게 붙여넣어 전달해 주세요.');
+    }
+
+    function initScheduleAdmin() {
+      const now = new Date();
+      adminViewYear = now.getFullYear();
+      adminViewMonth = now.getMonth() + 1;
+      adminSavedSnapshot = adminScheduleJsonText();
+
+      adminSyncControls();
+      renderAdminCalendar();
+      adminUpdateDirtyStatus();
+      adminInitTokenUi();
+
+      $('adminCalPrev').addEventListener('click', function () {
+        adminViewMonth -= 1;
+        if (adminViewMonth < 1) { adminViewMonth = 12; adminViewYear -= 1; }
+        renderAdminCalendar();
+      });
+      $('adminCalNext').addEventListener('click', function () {
+        adminViewMonth += 1;
+        if (adminViewMonth > 12) { adminViewMonth = 1; adminViewYear += 1; }
+        renderAdminCalendar();
+      });
+      document.querySelectorAll('#adminWeekdayChips input[type="checkbox"]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          const val = Number(cb.value);
+          if (cb.checked) {
+            if (adminSchedule.closedWeekdays.indexOf(val) === -1) adminSchedule.closedWeekdays.push(val);
+          } else {
+            adminSchedule.closedWeekdays = adminSchedule.closedWeekdays.filter(function (n) { return n !== val; });
+          }
+          adminSchedule.closedWeekdays.sort(function (a, b) { return a - b; });
+          renderAdminCalendar();
+          adminUpdateDirtyStatus();
+        });
+      });
+      $('adminScheduleNote').addEventListener('input', function () {
+        adminSchedule.note = ($('adminScheduleNote').value || '').trim() || SCHEDULE_DEFAULT_CAL_NOTE;
+        adminUpdateDirtyStatus();
+      });
+      $('adminSaveTokenBtn').addEventListener('click', function () {
+        const t = ($('adminGhToken').value || '').trim();
+        if (!t) { showToast('저장할 토큰을 입력해 주세요.'); return; }
+        try {
+          localStorage.setItem(SCHEDULE_GH_TOKEN_KEY, t);
+          setAdminTokenStatus('토큰이 이 브라우저에 저장되었습니다.');
+          showToast('GitHub 토큰이 저장되었습니다.');
+        } catch (e) {
+          setAdminTokenStatus('토큰을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+        }
+      });
+      $('adminClearTokenBtn').addEventListener('click', function () {
+        try { localStorage.removeItem(SCHEDULE_GH_TOKEN_KEY); } catch (e) {}
+        const input = $('adminGhToken');
+        if (input) input.value = '';
+        setAdminTokenStatus('저장된 GitHub 토큰이 없습니다.');
+        showToast('저장된 토큰을 삭제했습니다.');
+      });
+      $('adminPublishBtn').addEventListener('click', adminPublishSchedule);
+      $('adminDownloadBtn').addEventListener('click', adminDownloadSchedule);
+      $('adminCopyDatesBtn').addEventListener('click', adminCopyChangeText);
+
+      adminLoadSchedule();
+    }
+
     /* ---------- 시작 ---------- */
     (function init() {
       const isCustomer = initFromUrl();
@@ -808,6 +1280,7 @@
         loadOwnerDefaults(prefillState);
         renderQuote();
         saveDraft();
+        initScheduleAdmin();
         if (prefillState) {
           // 주소창에서 prefill 값을 정리해 새로고침 시에는 자동 저장된 내용을 이어 쓰게 함
           try { history.replaceState(null, '', location.pathname); } catch (e) {}

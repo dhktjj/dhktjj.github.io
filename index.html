@@ -355,16 +355,16 @@
           <div class="section-head">
             <span class="eyebrow">QUICK ESTIMATE</span>
             <h2>견적계산</h2>
-            <p>아파트 이름(또는 주소)과 평수, 시공부분, 벽지를 선택하면 <strong>참고 예상 금액</strong>을 바로 계산해 드립니다. 각 항목은 체크박스로 선택·해제할 수 있어요.</p>
+            <p>아파트 이름(또는 주소)과 평수, 시공부분, 벽지를 선택하면 <strong>참고 예상 금액</strong>을 바로 계산해 드립니다. 각 항목은 체크박스로 선택·해제할 수 있어요. 고객 연락처와 시공 희망 날짜, 원하는 스타일의 참고 링크·사진 파일명까지 문자 상담 문구와 사장님 견적서로 넘기기에 함께 담깁니다.</p>
           </div>
 
           <div class="calc-wrap">
             <!-- 입력 폼 -->
             <div class="calc-form" id="calcForm">
 
-              <!-- 1. 시공 위치 · 평수 -->
+              <!-- 1. 시공 위치 · 평수 · 고객 정보 -->
               <fieldset class="field-group">
-                <legend><span class="num">1</span>시공 위치 · 평수</legend>
+                <legend><span class="num">1</span>시공 위치 · 평수 · 고객 정보</legend>
                 <div class="form-grid">
                   <div class="form-field">
                     <label for="calcAddress">아파트 이름 또는 주택 주소</label>
@@ -377,6 +377,37 @@
                       <span>평</span>
                     </div>
                     <p class="form-hint">공급면적 기준으로 입력해 주세요. (예: 34평 아파트 → 34)</p>
+                  </div>
+                  <div class="form-field">
+                    <label for="calcPhone">고객 연락처 <span class="opt">(선택)</span></label>
+                    <input type="tel" id="calcPhone" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="off" />
+                  </div>
+                  <div class="form-field">
+                    <label id="calcCalLabel">시공 희망 날짜 <span class="opt">(선택)</span></label>
+                    <input type="date" id="calcWorkDate" hidden />
+                    <div class="cal-widget" id="calcCal" aria-labelledby="calcCalLabel">
+                      <div class="cal-head">
+                        <button type="button" class="cal-nav" id="calcCalPrev" aria-label="이전 달 보기">‹</button>
+                        <div class="cal-month" id="calcCalMonth" aria-live="polite">-</div>
+                        <button type="button" class="cal-nav" id="calcCalNext" aria-label="다음 달 보기">›</button>
+                      </div>
+                      <div class="cal-weekdays" aria-hidden="true">
+                        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+                      </div>
+                      <div class="cal-grid" id="calcCalGrid" role="group" aria-label="시공 가능한 날짜 선택"></div>
+                      <div class="cal-foot">
+                        <div class="cal-legend" aria-hidden="true">
+                          <span><i class="cal-dot dot-ok"></i>시공 가능</span>
+                          <span><i class="cal-dot dot-off"></i>시공 불가</span>
+                          <span><i class="cal-dot dot-sel"></i>선택</span>
+                        </div>
+                        <div class="cal-selected-row">
+                          <span class="cal-selected is-empty" id="calcCalSelected">선택한 날짜가 없습니다.</span>
+                          <button type="button" class="cal-clear" id="calcCalClear" hidden>선택 해제</button>
+                        </div>
+                        <p class="cal-note" id="calcCalNote"></p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </fieldset>
@@ -495,6 +526,25 @@
                   </div>
                 </div>
               </fieldset>
+
+              <!-- 5. 원하는 스타일 참고 -->
+              <fieldset class="field-group">
+                <legend><span class="num">5</span>원하는 스타일 참고 <span class="legend-hint">선택</span></legend>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="calcStyleLink">원하는 도배 스타일 참고 링크</label>
+                    <input type="url" id="calcStyleLink" placeholder="예: 인스타그램, 오늘의집, 블로그 주소 (https://...)" inputmode="url" autocomplete="off" />
+                    <p class="form-hint">마음에 드는 도배 사진이나 시공 사례 링크를 붙여넣어 주세요.</p>
+                  </div>
+                  <div class="form-field">
+                    <label for="calcStylePhotos">원하는 도배 스타일 참고 사진 <span class="opt">(여러 장 선택 가능)</span></label>
+                    <input type="file" id="calcStylePhotos" accept="image/*" multiple />
+                    <p class="form-hint">선택한 사진은 화면에서만 미리 보여지며, 문자 상담 시 문자 앱에서 직접 첨부해 발송해 주셔야 해요.</p>
+                    <ul class="photo-preview" id="calcPhotoPreview" aria-live="polite"></ul>
+                    <p class="photo-guide" id="calcPhotoGuide" hidden>선택한 사진은 문자 앱이 열린 뒤 함께 첨부해 발송해 주세요.</p>
+                  </div>
+                </div>
+              </fieldset>
             </div>
 
             <!-- 결과 -->
@@ -548,6 +598,7 @@
               <li>실크 선택 시 천장은 일반 실크천장지 사용 기준이며, 벽과 천장 같은 벽지로 시공할 시 금액이 추가됩니다.</li>
               <li>천장초배 시 금액 30만원이 추가됩니다.</li>
               <li>무퍼티 작업 기준이며, 퍼티작업 추가 시 현장 상황에 따라 부분퍼티와 전체퍼티로 나뉘며 각 작업별 추가 금액은 벽지 제거 후 추후 상의하여 진행합니다.</li>
+              <li>펜트리, 드레스룸 제외 견적입니다. 펜트리, 드레스룸 크기에 따라 금액이 추가되며, 기존의 시스템장 탈거 및 설치 시 각 10만원의 금액이 추가됩니다.</li>
             </ul>
           </div>
 
@@ -875,7 +926,8 @@
     const NOTICES = [
       '실크 선택 시 천장은 일반 실크천장지 사용 기준이며, 벽과 천장 같은 벽지로 시공할 시 금액이 추가됩니다.',
       '천장초배 시 금액 30만원이 추가됩니다.',
-      '무퍼티 작업 기준이며, 퍼티작업 추가 시 현장 상황에 따라 부분퍼티와 전체퍼티로 나뉘며 각 작업별 추가 금액은 벽지 제거 후 추후 상의하여 진행합니다.'
+      '무퍼티 작업 기준이며, 퍼티작업 추가 시 현장 상황에 따라 부분퍼티와 전체퍼티로 나뉘며 각 작업별 추가 금액은 벽지 제거 후 추후 상의하여 진행합니다.',
+      '펜트리, 드레스룸 제외 견적입니다. 펜트리, 드레스룸 크기에 따라 금액이 추가되며, 기존의 시스템장 탈거 및 설치 시 각 10만원의 금액이 추가됩니다.'
     ];
 
     const DEFAULT_ESTIMATE_NOTES =
@@ -887,6 +939,12 @@
     const el = {
       address: $('calcAddress'),
       pyeong: $('calcPyeong'),
+      phone: $('calcPhone'),
+      workDate: $('calcWorkDate'),
+      styleLink: $('calcStyleLink'),
+      stylePhotos: $('calcStylePhotos'),
+      photoPreview: $('calcPhotoPreview'),
+      photoGuide: $('calcPhotoGuide'),
       scopeCeiling: $('scope-ceiling'),
       scopeWall: $('scope-wall'),
       scopeAll: $('scope-all'),
@@ -913,6 +971,22 @@
       return Math.round(n).toLocaleString('ko-KR') + '원';
     }
 
+    function formatDateKorean(iso) {
+      if (!iso) return '';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+      if (!m) return iso;
+      return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
+    }
+
+    function formatDateWithWeekday(iso) {
+      if (!iso) return '';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+      if (!m) return iso;
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      const dow = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getDay();
+      return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 (' + weekdays[dow] + ')';
+    }
+
     function round10k(n) {
       return Math.round(n / 10000) * 10000;
     }
@@ -931,6 +1005,222 @@
       const d = new Date();
       const p = function (n) { return String(n).padStart(2, '0'); };
       return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+
+    /* =========================================================
+       시공 가능 일정 달력 (고객용)
+       - schedule.json 의 unavailableDates / closedWeekdays 반영
+       - 오늘 이전(과거) 날짜와 시공 불가 날짜는 흐리게 표시하고 선택 불가
+       - 고객 화면에는 일정을 편집하는 기능이 없습니다.
+       ========================================================= */
+    const CAL_DEFAULT_NOTE = '시공 불가능한 날짜는 흐리게 표시되며 선택할 수 없습니다.';
+    const CAL_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    const calState = {
+      unavailableDates: [],
+      closedWeekdays: [],
+      note: CAL_DEFAULT_NOTE
+    };
+    let calViewYear = 0;
+    let calViewMonth = 0;
+
+    function calIso(y, m, d) {
+      return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function isCalUnavailable(iso, dow) {
+      if (iso < todayISO()) return true;
+      if (calState.unavailableDates.indexOf(iso) !== -1) return true;
+      if (calState.closedWeekdays.indexOf(dow) !== -1) return true;
+      return false;
+    }
+
+    function updateCalSelectedLabel() {
+      const box = $('calcCalSelected');
+      const clearBtn = $('calcCalClear');
+      const v = el.workDate.value;
+      if (box) {
+        if (v) {
+          box.textContent = '선택한 날짜: ' + formatDateWithWeekday(v);
+          box.classList.remove('is-empty');
+        } else {
+          box.textContent = '선택한 날짜가 없습니다.';
+          box.classList.add('is-empty');
+        }
+      }
+      if (clearBtn) clearBtn.hidden = !v;
+    }
+
+    function renderCalcCalendar() {
+      const grid = $('calcCalGrid');
+      const monthLabel = $('calcCalMonth');
+      const prevBtn = $('calcCalPrev');
+      const nextBtn = $('calcCalNext');
+      if (!grid || !monthLabel) return;
+
+      const today = todayISO();
+      const now = new Date();
+      const curY = now.getFullYear();
+      const curM = now.getMonth() + 1;
+
+      monthLabel.textContent = calViewYear + '년 ' + calViewMonth + '월';
+      if (prevBtn) prevBtn.disabled = (calViewYear === curY && calViewMonth === curM);
+      if (nextBtn) nextBtn.disabled = false;
+
+      grid.innerHTML = '';
+
+      const firstDow = new Date(calViewYear, calViewMonth - 1, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth, 0).getDate();
+
+      for (let i = 0; i < firstDow; i++) {
+        const blank = document.createElement('span');
+        blank.className = 'cal-empty';
+        blank.setAttribute('aria-hidden', 'true');
+        grid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = calIso(calViewYear, calViewMonth, d);
+        const dow = new Date(calViewYear, calViewMonth - 1, d).getDay();
+        const past = iso < today;
+        const marked = calState.unavailableDates.indexOf(iso) !== -1;
+        const weekClosed = calState.closedWeekdays.indexOf(dow) !== -1;
+        const unavailable = past || marked || weekClosed;
+        const selected = el.workDate.value === iso;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        if (past) btn.classList.add('is-past');
+        if (unavailable) btn.classList.add('is-disabled');
+        if (!past && marked) btn.classList.add('is-unavailable');
+        if (!past && weekClosed) btn.classList.add('is-week-closed');
+        if (selected) btn.classList.add('is-selected');
+        if (iso === today) btn.classList.add('is-today');
+
+        const num = document.createElement('span');
+        num.className = 'cal-day-num';
+        num.textContent = String(d);
+        btn.appendChild(num);
+
+        if (unavailable && !past) {
+          const tag = document.createElement('span');
+          tag.className = 'cal-day-tag';
+          tag.textContent = '불가';
+          btn.appendChild(tag);
+        }
+
+        let stateLabel = '선택 가능';
+        if (past) stateLabel = '지난 날짜 · 선택 불가';
+        else if (unavailable) stateLabel = '시공 불가';
+        else if (selected) stateLabel = '선택됨';
+        btn.setAttribute('aria-label', calViewMonth + '월 ' + d + '일 ' + CAL_WEEKDAYS[dow] + '요일 · ' + stateLabel);
+
+        if (unavailable) {
+          btn.disabled = true;
+          btn.setAttribute('aria-disabled', 'true');
+        } else {
+          btn.addEventListener('click', function () {
+            el.workDate.value = iso;
+            renderCalcCalendar();
+            updateEstimate();
+          });
+        }
+        grid.appendChild(btn);
+      }
+
+      updateCalSelectedLabel();
+      const noteEl = $('calcCalNote');
+      if (noteEl) noteEl.textContent = calState.note || CAL_DEFAULT_NOTE;
+    }
+
+    function normalizeScheduleData(data) {
+      const out = { unavailableDates: [], closedWeekdays: [], note: CAL_DEFAULT_NOTE };
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.unavailableDates)) {
+          out.unavailableDates = data.unavailableDates.filter(function (v) {
+            return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+          });
+        }
+        if (Array.isArray(data.closedWeekdays)) {
+          out.closedWeekdays = data.closedWeekdays.map(Number).filter(function (n) {
+            return isFinite(n) && n >= 0 && n <= 6;
+          });
+        }
+        if (typeof data.note === 'string' && data.note.trim()) out.note = data.note.trim();
+      }
+      return out;
+    }
+
+    function loadCalcSchedule() {
+      return fetch('schedule.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('schedule http ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          const norm = normalizeScheduleData(data);
+          calState.unavailableDates = norm.unavailableDates;
+          calState.closedWeekdays = norm.closedWeekdays;
+          calState.note = norm.note;
+          renderCalcCalendar();
+        })
+        .catch(function () {
+          calState.unavailableDates = [];
+          calState.closedWeekdays = [];
+          calState.note = '시공 일정 정보를 불러오지 못했어요. 시공 가능 여부는 상담 시 확인해 주세요.';
+          renderCalcCalendar();
+        });
+    }
+
+    function initCalcCalendar() {
+      const now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth() + 1;
+      renderCalcCalendar();
+      loadCalcSchedule();
+      $('calcCalPrev').addEventListener('click', function () {
+        calViewMonth -= 1;
+        if (calViewMonth < 1) { calViewMonth = 12; calViewYear -= 1; }
+        renderCalcCalendar();
+      });
+      $('calcCalNext').addEventListener('click', function () {
+        calViewMonth += 1;
+        if (calViewMonth > 12) { calViewMonth = 1; calViewYear += 1; }
+        renderCalcCalendar();
+      });
+      $('calcCalClear').addEventListener('click', function () {
+        el.workDate.value = '';
+        renderCalcCalendar();
+        updateEstimate();
+      });
+    }
+
+    /* ---------- 원하는 스타일 참고 사진 미리보기 ---------- */
+    let photoObjectUrls = [];
+
+    function renderPhotoPreview() {
+      const files = el.stylePhotos && el.stylePhotos.files ? Array.from(el.stylePhotos.files) : [];
+      photoObjectUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+      photoObjectUrls = [];
+      if (!el.photoPreview) return;
+      el.photoPreview.innerHTML = '';
+      files.forEach(function (file) {
+        const li = document.createElement('li');
+        li.className = 'photo-item';
+        const img = document.createElement('img');
+        const url = URL.createObjectURL(file);
+        photoObjectUrls.push(url);
+        img.src = url;
+        img.alt = file.name;
+        img.loading = 'lazy';
+        const name = document.createElement('span');
+        name.className = 'photo-name';
+        name.textContent = file.name;
+        li.appendChild(img);
+        li.appendChild(name);
+        el.photoPreview.appendChild(li);
+      });
+      if (el.photoGuide) el.photoGuide.hidden = files.length === 0;
     }
 
     /* ---------- 현재 체크 상태 읽기 ---------- */
@@ -967,6 +1257,10 @@
 
       return {
         address: el.address.value.trim(),
+        phone: el.phone.value.trim(),
+        workDate: el.workDate.value,
+        styleLink: el.styleLink.value.trim(),
+        stylePhotos: el.stylePhotos && el.stylePhotos.files ? Array.from(el.stylePhotos.files).map(function (f) { return f.name; }) : [],
         pyeong: validPyeong,
         scope: scope,
         scopeEtc: el.scopeEtc.value.trim(),
@@ -1041,6 +1335,12 @@
       const ex = extrasText(s);
       const lines = ['[집순이도배 견적 문의]'];
       lines.push('• 시공 위치: ' + (s.address || '미입력'));
+      lines.push('• 고객 연락처: ' + (s.phone || '미입력'));
+      lines.push('• 시공 희망 날짜: ' + (s.workDate ? formatDateKorean(s.workDate) : '미입력'));
+      lines.push('• 참고 스타일 링크: ' + (s.styleLink || '미입력'));
+      if (s.stylePhotos && s.stylePhotos.length) {
+        lines.push('• 참고 스타일 사진: ' + s.stylePhotos.join(', '));
+      }
       lines.push('• 평수: ' + (s.pyeong ? s.pyeong + '평 (공급면적)' : '미입력'));
       lines.push('• 시공부분: ' + (s.scope ? scopeText(s) : '미선택'));
       lines.push('• 시공벽지: ' + (s.wpType ? PRICING[s.wpType].label + (s.sub ? ' · ' + s.sub : '') : '미선택'));
@@ -1092,6 +1392,10 @@
       const notes = [
         '[견적계산 조건]',
         '• 시공 위치: ' + (s.address || '미입력'),
+        '• 고객 연락처: ' + (s.phone || '미입력'),
+        '• 시공 희망 날짜: ' + (s.workDate ? formatDateKorean(s.workDate) : '미입력'),
+        '• 참고 스타일 링크: ' + (s.styleLink || '미입력'),
+        '• 참고 스타일 사진: ' + (s.stylePhotos && s.stylePhotos.length ? s.stylePhotos.join(', ') : '미첨부'),
         '• 평수: ' + s.pyeong + '평 (공급면적)',
         '• 시공부분: ' + scopeText(s),
         '• 시공벽지: ' + PRICING[s.wpType].label + ' · ' + s.sub,
@@ -1110,9 +1414,9 @@
         quoteNo: 'JS-' + today.replace(/-/g, '') + '-01',
         date: today,
         customer: '',
-        phone: '',
+        phone: s.phone || '',
         address: s.address || '',
-        workDate: '',
+        workDate: s.workDate || '',
         items: items,
         notes: notes
       };
@@ -1148,9 +1452,13 @@
 
       const rows = [
         ['시공 위치', s.address || '-'],
+        ['고객 연락처', s.phone || '-'],
+        ['시공 희망 날짜', s.workDate ? formatDateKorean(s.workDate) : '-'],
         ['평수', s.pyeong ? s.pyeong + '평' : '-'],
         ['시공부분', s.scope ? scopeText(s) : '-'],
         ['시공벽지', s.wpType ? PRICING[s.wpType].label + (s.sub ? ' · ' + s.sub : ' (세부 종류 선택 필요)') : '-'],
+        ['참고 스타일 링크', s.styleLink || '-'],
+        ['참고 스타일 사진', s.stylePhotos && s.stylePhotos.length ? s.stylePhotos.join(', ') : '-'],
         ['천장초배', ex.ceilingPrep],
         ['퍼티작업', ex.putty],
         ['부자재비', ex.materials]
@@ -1318,9 +1626,17 @@
       updateEstimate();
     });
 
-    // 주소·기타 입력
+    // 주소·연락처·시공 희망 날짜·기타 입력
     el.address.addEventListener('input', updateEstimate);
+    el.phone.addEventListener('input', updateEstimate);
+    el.workDate.addEventListener('input', updateEstimate);
+    el.workDate.addEventListener('change', updateEstimate);
     el.scopeEtc.addEventListener('input', updateEstimate);
+    el.styleLink.addEventListener('input', updateEstimate);
+    el.stylePhotos.addEventListener('change', function () {
+      renderPhotoPreview();
+      updateEstimate();
+    });
 
     // 사장님 견적서로 넘기기 (미입력 상태 방지)
     el.toEstimate.addEventListener('click', function (e) {
@@ -1376,6 +1692,7 @@
     }
 
     // 초기 계산
+    initCalcCalendar();
     updateEstimate();
   </script>
 </body>
