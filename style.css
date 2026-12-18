@@ -5312,7 +5312,8 @@ body.page-index .calc-section {
 }
 
 body.page-index .calc-head {
-  margin-bottom: 26px;
+  max-width: 880px;
+  margin: 0 auto 26px;
 }
 
 body.page-index .calc-layout {
@@ -5578,6 +5579,8 @@ body.page-index .calc-result-col {
 }
 
 body.page-index .calc-result {
+  position: static;
+  top: auto;
   background: #f1ece3;
   border: 1px solid var(--line);
   border-top: 2px solid var(--gold);
@@ -6221,11 +6224,11 @@ body.page-index .footer-links .owner-link:hover {
 /* ---------- 반응형 ---------- */
 @media (min-width: 860px) {
   body.page-index .section {
-    padding: 82px 0;
+    padding: 70px 0;
   }
 
   body.page-index .hero.hero-studio {
-    padding: 92px 0 100px;
+    padding: 88px 0 92px;
   }
 
   body.page-index .hero-studio-grid {
