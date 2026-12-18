@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mobile preview (390x844)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #dcd6cb; }
+  iframe { width: 390px; height: 844px; border: 0; background: #fff; display: block; margin: 0; }
+</style>
+</head>
+<body>
+<iframe id="phone" src="about:blank"></iframe>
+<script>
+  var sp = new URLSearchParams(location.search);
+  var m = sp.get('m') || 'hero';
+  var V = sp.get('v') || '8';
+  var f = document.getElementById('phone');
+  var P = {};
+  P.hero = '/?v=' + V;
+  P.timeline = '/?v=' + V + '#portfolio';
+  P.calc = '/?v=' + V + '#calc';
+  P.extras = '/?v=' + V + '#calc';
+  P.filled = '/?v=' + V + '#calc';
+  P.result = '/?v=' + V + '#calc';
+  P.notice = '/?v=' + V + '#calc';
+  P.calendar = '/?v=' + V + '#calc';
+  P.contact = '/?v=' + V + '#contact';
+  P.faq = '/?v=' + V + '#contact';
+  P.footer = '/?v=' + V + '#contact';
+  P.sticky = '/?v=' + V + '#calc';
+  f.src = P[m] || P.hero;
+
+  window.__d = function () { return f.contentDocument; };
+  window.__w = function () { return f.contentWindow; };
+  window.__measure = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (!d) return null;
+    var st = d.getElementById('calcSticky');
+    var mb = d.querySelector('.mobile-bar');
+    var hdr = d.querySelector('.site-header');
+    var cs = w.getComputedStyle(d.body);
+    var r = st ? st.getBoundingClientRect() : null;
+    var stc = st ? w.getComputedStyle(st) : null;
+    var mbr = mb ? mb.getBoundingClientRect() : null;
+    var mbc = mb ? w.getComputedStyle(mb) : null;
+    return {
+      innerW: w.innerWidth, innerH: w.innerHeight,
+      activeTab: d.body.getAttribute('data-active-tab'),
+      bodyPadBottom: cs.paddingBottom,
+      docScrollH: d.documentElement.scrollHeight,
+      scrollY: w.scrollY,
+      sticky: st ? { top: r.top, bottom: r.bottom, h: r.height, display: stc.display, pos: stc.position, z: stc.zIndex, vis: stc.visibility } : null,
+      mobileBar: mb ? { top: mbr.top, bottom: mbr.bottom, h: mbr.height, display: mbc.display, z: mbc.zIndex } : null,
+      headerH: hdr ? hdr.getBoundingClientRect().height : null
+    };
+  };
+  window.__fill = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    var p = d.getElementById('calcPyeong');
+    if (p && !p.value) { p.value = '34'; p.dispatchEvent(new w.Event('input', { bubbles: true })); }
+    var all = d.getElementById('scope-all'); if (all && !all.checked) all.click();
+    var silk = d.getElementById('wp-silk'); if (silk && !silk.checked) silk.click();
+  };
+  window.__go = function (sel, block) {
+    var d = f.contentDocument;
+    var el = typeof sel === 'string' ? d.querySelector(sel) : sel;
+    if (el) el.scrollIntoView({ block: block || 'start' });
+  };
+  window.__bottom = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    w.scrollTo(0, d.documentElement.scrollHeight);
+  };
+
+  f.addEventListener('load', function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (!d) return;
+    setTimeout(function () {
+      if (['filled', 'result', 'notice', 'extras', 'calendar', 'sticky'].indexOf(m) !== -1) {
+        window.__fill();
+      }
+      if (m === 'result' || m === 'filled') window.__go('.calc-result', 'start');
+      if (m === 'notice') window.__go('.notice-box', 'start');
+      if (m === 'extras') window.__go('.field-group-extra', 'start');
+      if (m === 'calendar') {
+        var acc = d.getElementById('accDate');
+        if (acc) {
+          acc.open = true;
+          setTimeout(function () {
+            var btns = d.querySelectorAll('#calcCalGrid .cal-day');
+            for (var i = 0; i < btns.length; i++) {
+              var lab = btns[i].getAttribute('aria-label') || '';
+              if (lab.indexOf('12월 22일') === 0) { btns[i].click(); break; }
+            }
+            window.__go(acc, 'start');
+          }, 400);
+        }
+      }
+      if (m === 'footer') window.__bottom();
+      if (m === 'faq') {
+        var det = d.querySelectorAll('.faq-item');
+        if (det.length) det[0].open = true;
+        window.__go('.faq-list', 'start');
+      }
+    }, 1000);
+  });
+</script>
+</body>
+</html>
