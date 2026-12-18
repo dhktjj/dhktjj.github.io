@@ -6199,6 +6199,7 @@ body.page-index .footer-brand .brand-name {
   font-weight: 500;
   font-size: 22px;
   letter-spacing: 0.04em;
+  color: #f8f5ef;
 }
 
 body.page-index .footer-links {
@@ -6444,4 +6445,31 @@ body.page-index .footer-links .owner-link:hover {
   body.page-index .calc-sticky-actions .btn-sticky-tel {
     display: none;
   }
+}
+
+
+/* ---------- 모바일 하단 고정 바 (스튜디오 톤) ---------- */
+body.page-index .mobile-bar {
+  background: rgba(247, 243, 236, 0.97);
+  border-top: 1px solid var(--line);
+}
+
+body.page-index .mobile-bar .btn {
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+body.page-index .mobile-bar .btn-secondary {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+body.page-index .mobile-bar .btn-primary {
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: none;
 }
