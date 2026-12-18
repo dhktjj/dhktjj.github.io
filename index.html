@@ -6,7 +6,7 @@
     집순이도배 메인 홈페이지 (index.html)
 
     ▶ 상단 카테고리 3가지 (탭 전환 · 주소 해시로 공유 가능)
-       1) 포트폴리오 (#portfolio) : 업체 소개·강점 + 시공 사례(준비 중 플레이스홀더)
+       1) 소개 (#portfolio)  : 업체 소개·강점 (PORTFOLIO_ITEMS에 시공 사진을 넣으면 탭 이름이 '포트폴리오'로 바뀝니다)
        2) 견적계산   (#calc)      : 고객용 간이 예상 견적 계산기 + 문자 상담 연동
        3) 문의       (#contact)   : 상호·지역·전화·문자 + FAQ
 
@@ -17,7 +17,7 @@
     ============================================================
   -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#24211d" />
   <title>대구 도배 · 집순이도배 | 대구경북 실크·합지 도배, 견적계산</title>
   <meta name="description" content="대구경북 도배 전문 집순이도배. 밑작업부터 시공 후 정리까지 꼼꼼하게, 평수와 벽지만 고르면 참고 견적을 바로 확인할 수 있어요. 전화 010-7705-3704">
@@ -90,14 +90,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body class="page-index">
 
   <!-- ===================== 헤더 (상단 카테고리 3가지) ===================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#portfolio" data-tab-link="portfolio" aria-label="집순이도배 포트폴리오">
+      <a class="brand" href="#portfolio" data-tab-link="portfolio" aria-label="집순이도배 소개">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 20V9.5L12 4l8 5.5V20" />
@@ -111,7 +111,7 @@
       </a>
 
       <nav class="main-nav tab-nav" role="tablist" aria-label="상단 카테고리">
-        <button class="tab-link is-active" type="button" role="tab" id="tab-portfolio" aria-controls="panel-portfolio" aria-selected="true" data-tab="portfolio">포트폴리오</button>
+        <button class="tab-link is-active" type="button" role="tab" id="tab-portfolio" aria-controls="panel-portfolio" aria-selected="true" data-tab="portfolio">소개</button>
         <button class="tab-link" type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="false" tabindex="-1" data-tab="calc">견적계산</button>
         <button class="tab-link" type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-tab="contact">문의</button>
       </nav>
@@ -130,7 +130,7 @@
   <main id="top">
 
     <!-- ============================================================
-         탭 1 · 포트폴리오
+         탭 1 · 소개 (PORTFOLIO_ITEMS에 사진이 추가되면 탭 이름이 '포트폴리오'로 바뀝니다)
          ============================================================ -->
     <section class="tab-panel" id="panel-portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
 
@@ -358,7 +358,7 @@
 
               <!-- 시공부분 -->
               <fieldset class="field-group">
-                <legend>시공부분 <span class="legend-hint">체크박스로 선택</span></legend>
+                <legend>시공부분</legend>
                 <div class="check-grid four">
                   <label class="check-option">
                     <input type="checkbox" id="scope-ceiling" />
@@ -377,7 +377,7 @@
                     <span class="check-label">부분도배</span>
                   </label>
                 </div>
-                <p class="form-hint" style="margin-top: 8px;">‘전체’를 체크하면 천장+벽이 함께 선택됩니다. ‘부분도배’ 선택 시 아래 기타 입력란에 원하는 시공부분을 적어 주세요.</p>
+                <p class="form-hint" style="margin-top: 10px;">‘전체’ 선택 시 천장과 벽이 함께 선택됩니다 · ‘부분도배’는 아래 기타 칸에 직접 적어 주세요.</p>
 
                 <div class="etc-field" id="etcField">
                   <label for="scopeEtc">기타 — 부분도배 시 원하는 시공부분 직접 입력</label>
@@ -398,7 +398,7 @@
 
               <!-- 시공벽지 -->
               <fieldset class="field-group">
-                <legend>시공벽지 <span class="legend-hint">체크박스로 선택</span></legend>
+                <legend>시공벽지</legend>
                 <div class="check-grid">
                   <label class="check-option">
                     <input type="checkbox" id="wp-silk" />
@@ -411,7 +411,7 @@
                 </div>
 
                 <div class="submenu" id="subSilk" hidden>
-                  <p class="submenu-title">실크 세부 종류 (하나를 체크해 주세요)</p>
+                  <p class="submenu-title">실크 세부 종류 · 하나만 선택</p>
                   <div class="check-grid">
                     <label class="check-option">
                       <input type="checkbox" name="subSilk" value="고급실크 (파사드, 디아망, 프리모 등)" />
@@ -425,7 +425,7 @@
                 </div>
 
                 <div class="submenu" id="subPaper" hidden>
-                  <p class="submenu-title">합지 세부 종류 (하나를 체크해 주세요)</p>
+                  <p class="submenu-title">합지 세부 종류 · 하나만 선택</p>
                   <div class="check-grid">
                     <label class="check-option">
                       <input type="checkbox" name="subPaper" value="광폭합지" />
@@ -439,53 +439,49 @@
                 </div>
               </fieldset>
 
-              <!-- 추가 항목 -->
+              <!-- 추가 항목 — 한 가지 통일된 2열 그리드 (모든 카드 같은 높이·같은 열) -->
               <fieldset class="field-group field-group-extra">
-                <legend>추가 항목 <span class="legend-hint">해당 시 선택</span></legend>
+                <legend>추가 항목</legend>
 
-                <div class="check-grid">
+                <div class="check-grid extra-grid">
                   <label class="check-option stack">
                     <input type="checkbox" id="extra-ceiling-prep" />
-                    <span class="check-label">천장초배 <em class="price-tag">+300,000원</em><small>천장초배 시 금액 30만원이 추가됩니다.</small></span>
+                    <span class="check-label">천장초배 <em class="price-tag">+300,000원</em><small>천장 도배 시 함께 선택</small></span>
                   </label>
-                  <div class="check-option static-note">
-                    <span class="check-label">퍼티작업 <small>벽지 제거 후 추후 상의 · 아래에서 선택</small></span>
+                  <div class="check-option stack static-note">
+                    <span class="check-label">퍼티작업<small>벽지 제거 후 추후 상의 · 아래에서 선택</small></span>
                   </div>
+
+                  <label class="check-option stack">
+                    <input type="checkbox" name="putty" value="부분퍼티" id="putty-partial" />
+                    <span class="check-label">부분퍼티<small>필요한 부분만 퍼티 보완</small></span>
+                  </label>
+                  <label class="check-option stack">
+                    <input type="checkbox" name="putty" value="전체퍼티" id="putty-full" />
+                    <span class="check-label">전체퍼티<small>벽 전체 퍼티 작업</small></span>
+                  </label>
+
+                  <label class="check-option stack">
+                    <input type="checkbox" id="mat-under" name="materials" value="under" />
+                    <span class="check-label">부자재비 100,000원<small>30평 미만 기준</small></span>
+                  </label>
+                  <label class="check-option stack">
+                    <input type="checkbox" id="mat-over" name="materials" value="over" />
+                    <span class="check-label">부자재비 150,000원<small>30평 이상 기준</small></span>
+                  </label>
                 </div>
 
-                <div class="submenu" id="puttyBox" style="margin-top: 8px;">
-                  <p class="submenu-title">퍼티작업 (벽지 제거 후 추후 상의 — 각 작업별 추가 금액은 상담 시 안내)</p>
-                  <div class="check-grid">
-                    <label class="check-option stack">
-                      <input type="checkbox" name="putty" value="부분퍼티" id="putty-partial" />
-                      <span class="check-label">부분퍼티<small>필요한 부분만 퍼티 보완</small></span>
-                    </label>
-                    <label class="check-option stack">
-                      <input type="checkbox" name="putty" value="전체퍼티" id="putty-full" />
-                      <span class="check-label">전체퍼티<small>벽 전체 퍼티 작업</small></span>
-                    </label>
-                  </div>
-                </div>
-
-                <div class="submenu" id="materialsBox" style="margin-top: 10px;">
-                  <p class="submenu-title">부자재 금액 — 평수 입력 시 자동 체크되며 직접 변경할 수 있습니다.<br /><span style="color: var(--ink);">30평 미만 100,000원 / 30평 이상 150,000원</span></p>
-                  <div class="check-grid">
-                    <label class="check-option stack">
-                      <input type="checkbox" id="mat-under" name="materials" value="under" />
-                      <span class="check-label">부자재비 100,000원<small>30평 미만 기준</small></span>
-                    </label>
-                    <label class="check-option stack">
-                      <input type="checkbox" id="mat-over" name="materials" value="over" />
-                      <span class="check-label">부자재비 150,000원<small>30평 이상 기준</small></span>
-                    </label>
-                  </div>
-                </div>
+                <p class="form-hint extra-grid-hint">퍼티작업은 벽지 제거 후 현장 상황에 따라 상담하여 진행하며, 부자재비는 평수 입력 시 자동으로 선택됩니다.</p>
               </fieldset>
             </section>
 
             <!-- 결과 + 유의사항 + 추가금 안내 -->
             <section class="calc-result-col" aria-label="예상 금액과 유의사항">
-              <aside class="calc-result" aria-label="견적계산 결과">
+              <aside class="calc-result is-empty" id="calcResult" aria-label="견적계산 결과">
+                <p class="result-empty-guide">
+                  조건을 선택하면 참고 예상 금액이 바로 계산됩니다
+                  <span class="result-empty-ex">예) 34평 전체 실크 약 287~355만 원</span>
+                </p>
                 <p class="result-label">참고 예상 금액</p>
                 <p class="result-price" id="resultPrice" aria-live="polite">
                   <span class="price-placeholder">평수와 시공 조건을 입력해 주세요</span>
@@ -512,7 +508,7 @@
                 </div>
               </aside>
 
-              <!-- ===== 유의사항 (빨간 글씨 강조) ===== -->
+              <!-- ===== 유의사항 (차분한 와인 톤 · 4항목 원문 유지) ===== -->
               <div class="notice-box" role="note" aria-label="견적계산 유의사항">
                 <h3 class="notice-title">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -529,16 +525,10 @@
                 </ul>
               </div>
 
-              <!-- 추가금 안내 -->
+              <!-- 추가금 안내 (금액은 체크박스·유의사항과 중복되지 않게 안내 문구만) -->
               <div class="extra-fee-box" aria-label="추가금 안내">
                 <h3 class="extra-fee-title">추가금 안내</h3>
-                <ul class="extra-fee-list">
-                  <li><span>천장초배</span><strong>+300,000원</strong></li>
-                  <li><span>부자재 (30평 미만 / 30평 이상)</span><strong>+100,000원 / +150,000원</strong></li>
-                  <li><span>시스템장 탈거 · 설치 (각)</span><strong>+100,000원</strong></li>
-                  <li><span>퍼티작업 (부분 / 전체)</span><strong>상담 후 결정</strong></li>
-                </ul>
-                <p class="extra-fee-note">※ 위 금액은 참고용 예상 범위이며, 실제 견적은 현장 확인 후 확정됩니다.</p>
+                <p class="extra-fee-note">천장초배·부자재·퍼티·시스템장 탈거/설치 등 추가금은 위 선택 항목과 유의사항을 기준으로 적용됩니다.<br />※ 위 금액은 참고용 예상 범위이며, 실제 견적은 현장 확인 후 확정됩니다.</p>
               </div>
             </section>
 
@@ -630,20 +620,6 @@
           </div>
         </div>
       </section>
-
-      <!-- 실시간 예상 금액 바 (화면 하단 고정) -->
-      <div class="calc-sticky" id="calcSticky" aria-label="실시간 예상 금액">
-        <div class="calc-sticky-inner container">
-          <div class="calc-sticky-info">
-            <span class="calc-sticky-label">참고 예상 금액</span>
-            <strong class="calc-sticky-price" id="stickyPrice" aria-live="polite">조건을 입력해 주세요</strong>
-          </div>
-          <div class="calc-sticky-actions">
-            <a class="btn btn-primary" id="stickySms" href="sms:010-7705-3704">문자 상담</a>
-            <a class="btn btn-sticky-tel" href="tel:010-7705-3704">전화 상담</a>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ============================================================
@@ -676,9 +652,10 @@
                   <dt>전화 · 문자</dt>
                   <dd><a href="tel:010-7705-3704">010-7705-3704</a></dd>
                 </div>
-                <div>
+                <!-- 사무실 주소: SITE_CONFIG.officeAddress 값이 있을 때만 표시됩니다 (없으면 이 행 자체를 숨김) -->
+                <div id="officeAddressRow" hidden>
                   <dt>사무실 주소</dt>
-                  <dd id="officeAddress">추후 등록 예정</dd>
+                  <dd id="officeAddress"></dd>
                 </div>
               </dl>
 
@@ -750,6 +727,20 @@
         </div>
       </section>
     </section>
+
+    <!-- 실시간 예상 금액 바 — 화면 하단 고정 (탭 패널 바깥: transform/animation 영향 없음, 견적계산 탭에서만 표시) -->
+    <div class="calc-sticky" id="calcSticky" aria-label="실시간 예상 금액">
+      <div class="calc-sticky-inner container">
+        <div class="calc-sticky-info">
+          <span class="calc-sticky-label">참고 예상 금액</span>
+          <strong class="calc-sticky-price" id="stickyPrice" aria-live="polite">조건을 입력해 주세요</strong>
+        </div>
+        <div class="calc-sticky-actions">
+          <a class="btn btn-primary" id="stickySms" href="sms:010-7705-3704">문자 상담</a>
+          <a class="btn btn-sticky-tel" href="tel:010-7705-3704">전화 상담</a>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ===================== 푸터 ===================== -->
@@ -767,10 +758,9 @@
 
         <div>
           <nav class="footer-links" aria-label="푸터 메뉴">
-            <a href="#portfolio" data-tab-link="portfolio">포트폴리오</a>
+            <a href="#portfolio" data-tab-link="portfolio" id="footerTabPortfolio">소개</a>
             <a href="#calc" data-tab-link="calc">견적계산</a>
             <a href="#contact" data-tab-link="contact">문의</a>
-            <a class="owner-link" href="estimate.html">사장님 관리(estimate.html)</a>
           </nav>
         </div>
       </div>
@@ -792,8 +782,8 @@
     /* ===== 사이트 설정 (여기만 수정하면 됩니다) ===== */
     const SITE_CONFIG = {
       phone: '010-7705-3704',
-      // 사무실 주소: 아래 따옴표 안에 주소를 넣으면 문의 탭에 바로 표시됩니다.
-      // 비워 두면 '추후 등록 예정'으로 표시됩니다.
+      // 사무실 주소: 아래 따옴표 안에 주소를 넣으면 문의 탭에 주소 행이 나타납니다.
+      // 비워 두면 문의 탭에 주소 행 자체가 표시되지 않습니다.
       // 예: officeAddress: '대구광역시 수성구 ○○로 123, 2층'
       officeAddress: '',
       // 인스타그램 링크는 확정되면 따옴표 안에 주소를 넣어 주세요.
@@ -826,12 +816,19 @@
 
     $('year').textContent = new Date().getFullYear();
 
-    /* ---------- 사무실 주소(설정값이 있으면 표시, 없으면 ‘추후 등록 예정’) ---------- */
+    /* ---------- 사무실 주소: 설정값이 있을 때만 표시 (없으면 행을 숨겨 미완성 흔적 없음) ---------- */
     (function renderOfficeAddress() {
+      const row = $('officeAddressRow');
       const el = $('officeAddress');
-      if (!el) return;
+      if (!row || !el) return;
       const addr = (SITE_CONFIG.officeAddress || '').trim();
-      el.textContent = addr || '추후 등록 예정';
+      if (!addr) {
+        row.hidden = true;
+        el.textContent = '';
+        return;
+      }
+      el.textContent = addr;
+      row.hidden = false;
     })();
 
     /* =========================================================
@@ -839,6 +836,19 @@
        - 주소 해시(#portfolio, #calc, #contact)로 공유·새로고침 유지
        ========================================================= */
     const TABS = ['portfolio', 'calc', 'contact'];
+
+    /* 하단 고정 금액 바의 실제 높이를 재어 본문 하단 여백(--calc-sticky-h)에 반영합니다. */
+    function syncStickyHeight() {
+      const sticky = $('calcSticky');
+      if (!sticky) return;
+      const h = Math.ceil(sticky.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--calc-sticky-h', h + 'px');
+    }
+    window.addEventListener('resize', syncStickyHeight);
+    window.addEventListener('load', syncStickyHeight);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncStickyHeight).catch(function () {});
+    }
 
     function activateTab(tab, opts) {
       if (!TABS.includes(tab)) tab = 'portfolio';
@@ -853,6 +863,7 @@
         }
       });
       document.body.setAttribute('data-active-tab', tab);
+      syncStickyHeight();
       if (!opts || opts.scroll !== false) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -1459,6 +1470,10 @@
       const est = computeEstimate(s);
       currentValid = est.valid;
 
+      // 입력 전에는 큰 빈 카드 대신 한 줄 안내만 보이도록 상태 클래스 반영
+      const resultCard = $('calcResult');
+      if (resultCard) resultCard.classList.toggle('is-empty', !est.valid);
+
       // ‘부분도배’ 선택 시 기타 입력란 강조
       if (el.etcField) el.etcField.classList.toggle('is-active-etc', s.scope === '부분도배');
 
@@ -1688,6 +1703,16 @@
       const grid = document.getElementById('portfolioGrid');
       const section = document.getElementById('portfolio-gallery');
       if (!grid || !section) return;
+
+      // 시공 사진이 없을 때는 상단 탭 이름을 '소개'로, 사진이 채워지면 '포트폴리오'로 표시
+      const tabLabel = PORTFOLIO_ITEMS.length ? '포트폴리오' : '소개';
+      const tabBtn = $('tab-portfolio');
+      if (tabBtn) tabBtn.textContent = tabLabel;
+      const footerTab = $('footerTabPortfolio');
+      if (footerTab) footerTab.textContent = tabLabel;
+      const brandLink = document.querySelector('a.brand');
+      if (brandLink) brandLink.setAttribute('aria-label', '집순이도배 ' + tabLabel);
+
       if (!PORTFOLIO_ITEMS.length) {
         section.hidden = true;
         grid.innerHTML = '';

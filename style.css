@@ -383,14 +383,14 @@ summary:focus-visible,
   white-space: nowrap;
 }
 
-/* 탭 패널 전환 애니메이션 */
+/* 탭 패널 전환 애니메이션 (opacity만 — transform은 position:fixed 자식을 가둠) */
 .tab-panel {
   animation: tabFade 0.3s ease;
 }
 
 @keyframes tabFade {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* ---------- 히어로 ---------- */
@@ -6221,6 +6221,365 @@ body.page-index .footer-links .owner-link {
 body.page-index .footer-links .owner-link:hover {
   color: #d2b78e;
 }
+
+/* =========================================================
+   STUDIO REDESIGN v5.2 — 2차 디테일 (가시성 · 대비 · 복잡함 정리)
+   · 입력 전 빈 금액 카드 → 컴팩트 한 줄 안내
+   · 추가 항목 체크박스 한 그리드 통일 (같은 높이 · 같은 열)
+   · 유의사항: 와인/버건디 글씨 + 얇은 헤어라인 (빨간 경고박스 제거)
+   · 추가금 안내: 중복 숫자 제거 → 안내 문구 한 곳
+   · 보조 글씨 크기 · 대비 상향 (보조 텍스트 색 진하게)
+   · 하단 고정 금액 바: 탭 패널 바깥 · z-index 80 · 실제 높이만큼 동적 하단 여백
+   ========================================================= */
+
+body.page-index {
+  --muted: #51483b;
+  --wine: #6e3a45;
+  --wine-soft: #8a5560;
+}
+
+/* ---------- 보조 글씨 크기 · 대비 상향 ---------- */
+body.page-index .brand-sub {
+  font-size: 11px;
+  color: #5a5144;
+}
+
+body.page-index .hero-studio .hero-line,
+body.page-index .section-head p {
+  color: #4b4336;
+}
+
+body.page-index .calc-step-desc {
+  font-size: 14.5px;
+  color: #51483b;
+}
+
+body.page-index .form-field label,
+body.page-index .etc-field label {
+  font-size: 14px;
+  color: #4c4337;
+}
+
+body.page-index .form-hint {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #4c4337;
+}
+
+body.page-index .form-field input::placeholder,
+body.page-index .form-field textarea::placeholder,
+body.page-index .etc-field input::placeholder {
+  color: #70675a;
+}
+
+body.page-index .check-label small {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #51483b;
+}
+
+body.page-index .submenu-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #6a4a30;
+}
+
+body.page-index .price-tag {
+  font-size: 13px;
+}
+
+body.page-index .result-disclaimer {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #4c4337;
+}
+
+body.page-index .result-summary {
+  font-size: 14.5px;
+}
+
+body.page-index .result-summary li.summary-guide {
+  font-size: 14px;
+  color: #4c4337;
+}
+
+body.page-index .opt-acc-value {
+  font-size: 14px;
+  color: #51483b;
+}
+
+body.page-index .step p,
+body.page-index .feature-card p,
+body.page-index .faq-answer,
+body.page-index .contact-desc {
+  color: #51483b;
+}
+
+body.page-index .cal-legend {
+  font-size: 13px;
+  color: #51483b;
+}
+
+body.page-index .cal-note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #51483b;
+}
+
+body.page-index .cal-selected {
+  font-size: 14px;
+}
+
+body.page-index .cal-selected.is-empty {
+  color: #5a5144;
+}
+
+body.page-index .cal-day-tag {
+  font-size: 10.5px;
+  color: #7b6f5d;
+}
+
+body.page-index .cal-day.is-unavailable {
+  color: #8b8172;
+}
+
+body.page-index .cal-day.is-disabled,
+body.page-index .cal-day:disabled {
+  color: #9a9081;
+}
+
+body.page-index .site-footer .footer-meta {
+  color: #b3a795;
+}
+
+body.page-index .site-footer .footer-bottom {
+  font-size: 12.5px;
+  color: #a29785;
+}
+
+/* 문의 정보: 주소 행이 숨겨져 있을 때 3항목이 한 줄을 채우고, 주소가 생기면 아래 한 줄 전체 사용 */
+@media (min-width: 860px) {
+  body.page-index .contact-info {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.page-index .contact-info > div {
+    grid-column: auto;
+  }
+
+  body.page-index .contact-info > #officeAddressRow {
+    grid-column: 1 / -1;
+  }
+}
+
+body.page-index .contact-info dt {
+  font-size: 13px;
+}
+
+/* ---------- 입력 전 빈 금액 카드 → 컴팩트 한 줄 ---------- */
+body.page-index .calc-result .result-empty-guide {
+  display: none;
+}
+
+body.page-index .calc-result.is-empty {
+  padding: 16px 20px;
+  background: #f1ece3;
+  border-top: 2px solid var(--gold);
+}
+
+body.page-index .calc-result.is-empty .result-empty-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+body.page-index .calc-result .result-empty-ex {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #5a5144;
+}
+
+body.page-index .calc-result.is-empty .result-label,
+body.page-index .calc-result.is-empty .result-price,
+body.page-index .calc-result.is-empty .result-disclaimer,
+body.page-index .calc-result.is-empty .result-summary,
+body.page-index .calc-result.is-empty .result-actions {
+  display: none;
+}
+
+/* ---------- 추가 항목: 한 가지 통일된 2열 그리드 ---------- */
+body.page-index .extra-grid {
+  grid-auto-rows: 1fr;
+  gap: 0 18px;
+}
+
+body.page-index .extra-grid .check-option {
+  align-items: flex-start;
+  height: 100%;
+  min-height: 76px;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+body.page-index .extra-grid .check-option input[type="checkbox"] {
+  margin-top: 1px;
+}
+
+body.page-index .extra-grid .check-label {
+  flex: 1;
+  min-width: 0;
+}
+
+body.page-index .extra-grid .check-option.static-note,
+body.page-index .extra-grid .check-option.static-note:hover {
+  padding-left: 32px;
+  border-bottom-color: var(--line-soft);
+}
+
+body.page-index .extra-grid-hint {
+  margin-top: 10px;
+}
+
+/* ---------- 유의사항: 차분한 와인 톤 + 얇은 헤어라인 ---------- */
+body.page-index .notice-box {
+  margin-top: 16px;
+  padding: 16px 2px 18px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #d5c0bc;
+  border-bottom: 1px solid #e6d8cd;
+  border-radius: 0;
+  color: var(--wine);
+}
+
+body.page-index .notice-title {
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--wine);
+}
+
+body.page-index .notice-title svg {
+  width: 16px;
+  height: 16px;
+  color: var(--wine-soft);
+}
+
+body.page-index .notice-box ul {
+  gap: 7px;
+}
+
+body.page-index .notice-box li {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--wine);
+}
+
+body.page-index .notice-box li::before {
+  color: var(--wine-soft);
+}
+
+/* ---------- 추가금 안내: 반복 숫자 없이 안내 문구만 ---------- */
+body.page-index .extra-fee-box {
+  margin-top: 14px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+body.page-index .extra-fee-title {
+  display: block;
+  margin: 0 0 5px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--terra-dark);
+}
+
+body.page-index .extra-fee-title::after {
+  display: none;
+}
+
+body.page-index .extra-fee-note {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #4c4337;
+}
+
+/* ---------- 하단 고정 실시간 예상 금액 바: 항상 표시 · 가리지 않음 ---------- */
+body.page-index .calc-sticky {
+  display: none;
+  z-index: 80;
+}
+
+body.page-index[data-active-tab="calc"] .calc-sticky {
+  display: block;
+}
+
+body.page-index[data-active-tab="calc"] .mobile-bar {
+  display: none !important;
+}
+
+body.page-index[data-active-tab="calc"] {
+  padding-bottom: calc(var(--calc-sticky-h, 64px) + 30px);
+}
+
+@media (max-width: 780px) {
+  body.page-index {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.page-index[data-active-tab="calc"] {
+    padding-bottom: calc(var(--calc-sticky-h, 64px) + 34px);
+  }
+
+  body.page-index .calc-step + .calc-step {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  body.page-index .calc-sticky-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  body.page-index .calc-sticky-price {
+    font-size: 14px;
+  }
+
+  body.page-index .extra-grid {
+    gap: 0 14px;
+  }
+
+  body.page-index .extra-grid .check-option {
+    min-height: 82px;
+    padding: 12px 2px;
+  }
+
+  body.page-index .extra-grid .check-option.static-note,
+  body.page-index .extra-grid .check-option.static-note:hover {
+    padding-left: 30px;
+  }
+}
+
 
 /* ---------- 반응형 ---------- */
 @media (min-width: 860px) {
