@@ -5919,6 +5919,43 @@ body.page-index .opt-acc-body .cal-widget {
   margin-top: 2px;
 }
 
+/* ---------- 달력 안내 문구 ---------- */
+body.page-index .cal-intro {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+body.page-index .cal-intro::before {
+  content: "";
+  flex: none;
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+body.page-index .cal-grid {
+  --cal-gap: 4px;
+}
+
+@media (max-width: 420px) {
+  body.page-index .cal-grid {
+    --cal-gap: 3px;
+  }
+
+  body.page-index .cal-intro {
+    font-size: 13.5px;
+    margin-bottom: 8px;
+  }
+}
+
 /* ---------- 달력 — 골드 · 차콜 · 아이보리 톤 (연초록 제거) ---------- */
 body.page-index .cal-widget {
   background: #fbf9f4;
@@ -6008,6 +6045,51 @@ body.page-index .cal-day-tag {
   color: #a19684;
   letter-spacing: 0.02em;
   padding: 0;
+}
+
+/* 범위 요약이 잘리지 않도록 아코디언 요약값은 줄바꿈 허용 */
+body.page-index #accDateValue {
+  white-space: normal;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+/* ---------- 달력 — 날짜 범위 선택 (시작·종료일 + 중간 날짜 연결) ---------- */
+body.page-index .cal-day.is-in-range,
+body.page-index .cal-day.is-in-range:hover:not(:disabled) {
+  background: #efe4cf;
+  border-color: #e4d5b7;
+  color: var(--ink);
+  font-weight: 600;
+  border-radius: 0;
+  transform: none;
+  box-shadow: calc(-1 * var(--cal-gap)) 0 0 #efe4cf, var(--cal-gap) 0 0 #efe4cf;
+}
+
+body.page-index .cal-day.is-in-range:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+body.page-index .cal-day.is-range-start,
+body.page-index .cal-day.is-range-start:hover:not(:disabled),
+body.page-index .cal-day.is-range-end,
+body.page-index .cal-day.is-range-end:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
+  font-weight: 700;
+  border-radius: 2px;
+  transform: none;
+}
+
+body.page-index .cal-day.is-range-start,
+body.page-index .cal-day.is-range-start:hover:not(:disabled) {
+  box-shadow: var(--cal-gap) 0 0 #efe4cf, inset 0 0 0 1px var(--gold);
+}
+
+body.page-index .cal-day.is-range-end,
+body.page-index .cal-day.is-range-end:hover:not(:disabled) {
+  box-shadow: calc(-1 * var(--cal-gap)) 0 0 #efe4cf, inset 0 0 0 1px var(--gold);
 }
 
 body.page-index .cal-legend {

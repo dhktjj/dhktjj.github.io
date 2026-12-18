@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body class="page-index">
 
@@ -568,6 +568,7 @@
                 </summary>
                 <div class="opt-acc-body">
                   <input type="date" id="calcWorkDate" hidden />
+                  <p class="cal-intro" id="calcCalIntro">시공 가능한 날짜 범위 모두를 선택해 주세요.</p>
                   <div class="cal-widget" id="calcCal" aria-label="시공 희망 날짜 선택">
                     <div class="cal-head">
                       <button type="button" class="cal-nav" id="calcCalPrev" aria-label="이전 달 보기">‹</button>
@@ -577,7 +578,7 @@
                     <div class="cal-weekdays" aria-hidden="true">
                       <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
                     </div>
-                    <div class="cal-grid" id="calcCalGrid" role="group" aria-label="시공 가능한 날짜 선택"></div>
+                    <div class="cal-grid" id="calcCalGrid" role="group" aria-label="시공 가능한 날짜 범위 선택"></div>
                     <div class="cal-foot">
                       <div class="cal-legend" aria-hidden="true">
                         <span><i class="cal-dot dot-ok"></i>시공 가능</span>
@@ -1054,9 +1055,24 @@
     };
     let calViewYear = 0;
     let calViewMonth = 0;
+    // 날짜 범위 선택 상태 (시작일 · 종료일, 단일 선택이면 종료일은 빈 값)
+    let calRangeStart = '';
+    let calRangeEnd = '';
 
     function calIso(y, m, d) {
       return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function calParseIso(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      if (!m) return null;
+      return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+    }
+
+    function calDowOf(iso) {
+      const p = calParseIso(iso);
+      if (!p) return 0;
+      return new Date(p.y, p.m - 1, p.d).getDay();
     }
 
     function isCalUnavailable(iso, dow) {
@@ -1066,20 +1082,110 @@
       return false;
     }
 
+    function syncWorkDateInput() {
+      el.workDate.value = calRangeStart || '';
+    }
+
+    function clearCalRange() {
+      calRangeStart = '';
+      calRangeEnd = '';
+      syncWorkDateInput();
+    }
+
+    // 시작일~종료일 사이에서 실제로 시공 가능한 날짜만 추린다 (시공 불가 날짜는 제외).
+    function calSelectedDatesInRange(start, end) {
+      const s = calParseIso(start);
+      const e = calParseIso(end || start);
+      if (!s || !e) return [];
+      let from = new Date(s.y, s.m - 1, s.d);
+      let to = new Date(e.y, e.m - 1, e.d);
+      if (from > to) { const t = from; from = to; to = t; }
+      const out = [];
+      const cur = new Date(from.getTime());
+      while (cur <= to) {
+        const iso = calIso(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        if (!isCalUnavailable(iso, cur.getDay())) out.push(iso);
+        cur.setDate(cur.getDate() + 1);
+      }
+      return out;
+    }
+
+    // 표시용 날짜 문구: 단일이면 '2026년 12월 23일 (수)', 범위면 '2026년 12월 23일 ~ 25일 (3일)'
+    function formatWorkDateLabel(start, end) {
+      if (!start) return '';
+      if (!end || end === start) return formatDateWithWeekday(start);
+      let a = start;
+      let b = end;
+      if (a > b) { const t = a; a = b; b = t; }
+      const ap = calParseIso(a);
+      const bp = calParseIso(b);
+      if (!ap || !bp) return formatDateWithWeekday(start);
+      const days = calSelectedDatesInRange(a, b).length || 1;
+      if (ap.y === bp.y && ap.m === bp.m) {
+        return ap.y + '년 ' + ap.m + '월 ' + ap.d + '일 ~ ' + bp.d + '일 (' + days + '일)';
+      }
+      if (ap.y === bp.y) {
+        return ap.y + '년 ' + ap.m + '월 ' + ap.d + '일 ~ ' + bp.m + '월 ' + bp.d + '일 (' + days + '일)';
+      }
+      return ap.y + '년 ' + ap.m + '월 ' + ap.d + '일 ~ ' + bp.y + '년 ' + bp.m + '월 ' + bp.d + '일 (' + days + '일)';
+    }
+
     function updateCalSelectedLabel() {
       const box = $('calcCalSelected');
       const clearBtn = $('calcCalClear');
-      const v = el.workDate.value;
+      const label = formatWorkDateLabel(calRangeStart, calRangeEnd);
       if (box) {
-        if (v) {
-          box.textContent = '선택한 날짜: ' + formatDateWithWeekday(v);
+        if (label) {
+          box.textContent = '선택한 날짜: ' + label;
           box.classList.remove('is-empty');
         } else {
           box.textContent = '선택한 날짜가 없습니다.';
           box.classList.add('is-empty');
         }
       }
-      if (clearBtn) clearBtn.hidden = !v;
+      if (clearBtn) clearBtn.hidden = !label;
+    }
+
+    // 날짜 클릭 동작
+    // - 첫 클릭: 시작일(단일 선택)
+    // - 두 번째 클릭: 시작일~종료일 범위(순서 무관, 앞 날짜를 뒤에서 눌러도 자동 정렬)
+    // - 범위 선택 상태에서 다른 날짜 클릭: 그 날짜를 새 시작일로 초기화
+    // - 단일 선택 상태에서 같은 날짜 다시 클릭: 선택 해제
+    function handleCalDayClick(iso) {
+      if (!iso) return;
+      if (isCalUnavailable(iso, calDowOf(iso))) return;
+      if (!calRangeStart) {
+        calRangeStart = iso;
+        calRangeEnd = '';
+      } else if (!calRangeEnd) {
+        if (iso === calRangeStart) {
+          clearCalRange();
+        } else if (iso < calRangeStart) {
+          calRangeEnd = calRangeStart;
+          calRangeStart = iso;
+        } else {
+          calRangeEnd = iso;
+        }
+      } else {
+        calRangeStart = iso;
+        calRangeEnd = '';
+      }
+      syncWorkDateInput();
+      renderCalcCalendar();
+      updateEstimate();
+    }
+
+    // 일정 정보 갱신 후 선택 범위가 시공 불가 날짜를 가리키면 정리한다.
+    function sanitizeCalRange() {
+      if (calRangeStart && isCalUnavailable(calRangeStart, calDowOf(calRangeStart))) {
+        calRangeStart = '';
+        calRangeEnd = '';
+      }
+      if (calRangeEnd && isCalUnavailable(calRangeEnd, calDowOf(calRangeEnd))) {
+        calRangeEnd = '';
+      }
+      if (calRangeEnd && calRangeEnd === calRangeStart) calRangeEnd = '';
+      syncWorkDateInput();
     }
 
     function renderCalcCalendar() {
@@ -1110,6 +1216,8 @@
         grid.appendChild(blank);
       }
 
+      const rangeActive = !!(calRangeStart && calRangeEnd && calRangeEnd !== calRangeStart);
+
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = calIso(calViewYear, calViewMonth, d);
         const dow = new Date(calViewYear, calViewMonth - 1, d).getDay();
@@ -1117,16 +1225,23 @@
         const marked = calState.unavailableDates.indexOf(iso) !== -1;
         const weekClosed = calState.closedWeekdays.indexOf(dow) !== -1;
         const unavailable = past || marked || weekClosed;
-        const selected = el.workDate.value === iso;
+        const isRangeStart = rangeActive && iso === calRangeStart;
+        const isRangeEnd = rangeActive && iso === calRangeEnd;
+        const isInRange = rangeActive && !unavailable && iso > calRangeStart && iso < calRangeEnd;
+        const selected = !unavailable && (iso === calRangeStart || isRangeEnd || isInRange);
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cal-day';
+        btn.dataset.date = iso;
         if (past) btn.classList.add('is-past');
         if (unavailable) btn.classList.add('is-disabled');
         if (!past && marked) btn.classList.add('is-unavailable');
         if (!past && weekClosed) btn.classList.add('is-week-closed');
         if (selected) btn.classList.add('is-selected');
+        if (isRangeStart) btn.classList.add('is-range-start');
+        if (isRangeEnd) btn.classList.add('is-range-end');
+        if (isInRange) btn.classList.add('is-in-range');
         if (iso === today) btn.classList.add('is-today');
 
         const num = document.createElement('span');
@@ -1144,17 +1259,19 @@
         let stateLabel = '선택 가능';
         if (past) stateLabel = '지난 날짜 · 선택 불가';
         else if (unavailable) stateLabel = '시공 불가';
+        else if (isRangeStart) stateLabel = '선택 범위 시작일';
+        else if (isRangeEnd) stateLabel = '선택 범위 종료일';
+        else if (isInRange) stateLabel = '선택 범위';
         else if (selected) stateLabel = '선택됨';
         btn.setAttribute('aria-label', calViewMonth + '월 ' + d + '일 ' + CAL_WEEKDAYS[dow] + '요일 · ' + stateLabel);
+        if (selected) btn.setAttribute('aria-pressed', 'true');
 
         if (unavailable) {
           btn.disabled = true;
           btn.setAttribute('aria-disabled', 'true');
         } else {
           btn.addEventListener('click', function () {
-            el.workDate.value = iso;
-            renderCalcCalendar();
-            updateEstimate();
+            handleCalDayClick(iso);
           });
         }
         grid.appendChild(btn);
@@ -1194,6 +1311,7 @@
           calState.unavailableDates = norm.unavailableDates;
           calState.closedWeekdays = norm.closedWeekdays;
           calState.note = norm.note;
+          sanitizeCalRange();
           renderCalcCalendar();
         })
         .catch(function () {
@@ -1221,7 +1339,7 @@
         renderCalcCalendar();
       });
       $('calcCalClear').addEventListener('click', function () {
-        el.workDate.value = '';
+        clearCalRange();
         renderCalcCalendar();
         updateEstimate();
       });
@@ -1290,7 +1408,8 @@
       return {
         address: el.address.value.trim(),
         phone: el.phone.value.trim(),
-        workDate: el.workDate.value,
+        workDate: calRangeStart || '',
+        workDateEnd: calRangeEnd || '',
         styleLink: el.styleLink.value.trim(),
         stylePhotos: el.stylePhotos && el.stylePhotos.files ? Array.from(el.stylePhotos.files).map(function (f) { return f.name; }) : [],
         pyeong: validPyeong,
@@ -1368,7 +1487,7 @@
       const lines = ['[집순이도배 견적 문의]'];
       lines.push('• 시공 위치: ' + (s.address || '미입력'));
       lines.push('• 고객 연락처: ' + (s.phone || '미입력'));
-      lines.push('• 시공 희망 날짜: ' + (s.workDate ? formatDateKorean(s.workDate) : '미입력'));
+      lines.push('• 시공 희망 날짜: ' + (s.workDate ? formatWorkDateLabel(s.workDate, s.workDateEnd) : '미입력'));
       lines.push('• 참고 스타일 링크: ' + (s.styleLink || '미입력'));
       if (s.stylePhotos && s.stylePhotos.length) {
         lines.push('• 참고 스타일 사진: ' + s.stylePhotos.join(', '));
@@ -1425,7 +1544,7 @@
         '[견적계산 조건]',
         '• 시공 위치: ' + (s.address || '미입력'),
         '• 고객 연락처: ' + (s.phone || '미입력'),
-        '• 시공 희망 날짜: ' + (s.workDate ? formatDateKorean(s.workDate) : '미입력'),
+        '• 시공 희망 날짜: ' + (s.workDate ? formatWorkDateLabel(s.workDate, s.workDateEnd) : '미입력'),
         '• 참고 스타일 링크: ' + (s.styleLink || '미입력'),
         '• 참고 스타일 사진: ' + (s.stylePhotos && s.stylePhotos.length ? s.stylePhotos.join(', ') : '미첨부'),
         '• 평수: ' + s.pyeong + '평 (공급면적)',
@@ -1495,7 +1614,7 @@
       if (s.materials) rows.push(['부자재비', ex.materials]);
       if (s.address) rows.push(['시공 위치', s.address]);
       if (s.phone) rows.push(['고객 연락처', s.phone]);
-      if (s.workDate) rows.push(['시공 희망 날짜', formatDateKorean(s.workDate)]);
+      if (s.workDate) rows.push(['시공 희망 날짜', formatWorkDateLabel(s.workDate, s.workDateEnd)]);
       if (s.styleLink) rows.push(['참고 스타일 링크', s.styleLink]);
       if (s.stylePhotos && s.stylePhotos.length) rows.push(['참고 스타일 사진', s.stylePhotos.join(', ')]);
 
@@ -1539,7 +1658,7 @@
       if (s.address) locParts.push(s.address);
       if (s.phone) locParts.push(s.phone);
       setText('accLocationValue', locParts.length ? locParts.join(' · ') : '미입력');
-      setText('accDateValue', s.workDate ? formatDateWithWeekday(s.workDate) : '미선택');
+      setText('accDateValue', s.workDate ? formatWorkDateLabel(s.workDate, s.workDateEnd) : '미선택');
       const styleParts = [];
       if (s.styleLink) styleParts.push('링크');
       if (s.stylePhotos && s.stylePhotos.length) styleParts.push('사진 ' + s.stylePhotos.length + '장');
