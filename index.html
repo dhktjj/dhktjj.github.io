@@ -1313,12 +1313,14 @@
           calState.note = norm.note;
           sanitizeCalRange();
           renderCalcCalendar();
+          updateEstimate();
         })
         .catch(function () {
           calState.unavailableDates = [];
           calState.closedWeekdays = [];
           calState.note = '시공 일정 정보를 불러오지 못했어요. 시공 가능 여부는 상담 시 확인해 주세요.';
           renderCalcCalendar();
+          updateEstimate();
         });
     }
 
