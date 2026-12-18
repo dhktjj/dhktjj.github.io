@@ -24,7 +24,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e4a3d'/%3E%3Cpath d='M14 46V24l18-10 18 10v22' fill='none' stroke='%23fbf8f2' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 32h36M14 40h36' stroke='%23b98b5e' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="page-estimate">
@@ -670,12 +670,27 @@
       .forEach(bindField);
 
     /* ---------- 초기화 ---------- */
-    function loadOwnerDefaults() {
-      let state = null;
+    // 견적계산(index.html)에서 넘어온 값(?prefill=...) 읽기
+    function getPrefillState() {
+      const params = new URLSearchParams(location.search);
+      const raw = params.get('prefill');
+      if (!raw) return null;
       try {
-        const draft = localStorage.getItem(DRAFT_KEY);
-        if (draft) state = JSON.parse(draft);
-      } catch (e) { state = null; }
+        const state = JSON.parse(b64DecodeUnicode(decodeURIComponent(raw)));
+        return (state && typeof state === 'object') ? state : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadOwnerDefaults(prefillState) {
+      let state = prefillState || null;
+      if (!state) {
+        try {
+          const draft = localStorage.getItem(DRAFT_KEY);
+          if (draft) state = JSON.parse(draft);
+        } catch (e) { state = null; }
+      }
 
       const today = todayISO();
       if (!state || typeof state !== 'object') {
@@ -789,9 +804,15 @@
     (function init() {
       const isCustomer = initFromUrl();
       if (!isCustomer) {
-        loadOwnerDefaults();
+        const prefillState = getPrefillState();
+        loadOwnerDefaults(prefillState);
         renderQuote();
         saveDraft();
+        if (prefillState) {
+          // 주소창에서 prefill 값을 정리해 새로고침 시에는 자동 저장된 내용을 이어 쓰게 함
+          try { history.replaceState(null, '', location.pathname); } catch (e) {}
+          showToast('견적계산 조건을 불러왔습니다. 항목과 단가를 확인해 주세요.');
+        }
       }
     })();
   </script>
