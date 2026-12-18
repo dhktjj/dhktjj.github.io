@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body class="page-index">
 
@@ -73,56 +73,47 @@
     <section class="tab-panel" id="panel-portfolio" role="tabpanel" aria-labelledby="tab-portfolio">
 
       <!-- 히어로 -->
-      <div class="hero hero-compact">
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-badge"><span class="dot" aria-hidden="true"></span>대구 · 경북 출장 도배</span>
-            <h1>집순이도배</h1>
-            <p class="hero-tagline">대구·경북 아파트·주택·원룸·<br class="br-m" />부분도배 전문</p>
-            <p class="hero-desc">
-              부직포·퍼티 밑작업부터 꼼꼼하게.<br />
-              사장님이 직접 상담하고 시공하는 1:1 정직 시공으로
-              우리 집 벽을 새것처럼 정돈해 드립니다.
-            </p>
-
+      <div class="hero hero-studio">
+        <div class="container hero-studio-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">집순이도배 <span class="hero-eyebrow-sep" aria-hidden="true"></span> DAEGU · GYEONGBUK</p>
+            <h1>벽이 바뀌면,<br />집의 공기가 달라집니다.</h1>
+            <p class="hero-line">한 겹의 결로 완성하는, 담백한 도배.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="tel:010-7705-3704">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-                바로 전화하기
-              </a>
-              <button class="btn btn-secondary" type="button" data-tab-link="calc">견적계산 해보기</button>
+              <button class="btn btn-primary btn-hero" type="button" data-tab-link="calc">
+                견적 계산하기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+              <a class="btn btn-hero-outline" href="tel:010-7705-3704" aria-label="010-7705-3704로 전화 상담하기">전화 상담</a>
             </div>
-
-            <ul class="hero-meta">
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                부분·한 면 도배 가능
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                상담부터 시공까지 1:1
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                추가금 사전 안내
-              </li>
-            </ul>
           </div>
 
-          <div class="hero-visual" aria-label="집순이도배 벽지 샘플 무드">
-            <div class="swatch-grid">
-              <div class="swatch swatch-1"><span>아이보리 합지</span></div>
-              <div class="swatch swatch-2"><span>세이지 실크</span></div>
-              <div class="swatch swatch-3"><span>웜브라운 프리미엄</span></div>
-            </div>
-            <div class="hero-note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <span>현장 상태에 맞는 벽지와 시공 방법을 정직하게 제안해 드립니다.</span>
+          <div class="hero-swatches" aria-label="집순이도배 벽지 컬러 팔레트">
+            <div class="hero-swatch-grid">
+              <figure class="hero-swatch swatch-ivory">
+                <div class="hero-swatch-chip"></div>
+                <figcaption>
+                  <span class="hero-swatch-no">01</span>
+                  <span class="hero-swatch-name">아이보리 합지</span>
+                  <span class="hero-swatch-en">Ivory Paper</span>
+                </figcaption>
+              </figure>
+              <figure class="hero-swatch swatch-sage">
+                <div class="hero-swatch-chip"></div>
+                <figcaption>
+                  <span class="hero-swatch-no">02</span>
+                  <span class="hero-swatch-name">세이지 실크</span>
+                  <span class="hero-swatch-en">Sage Silk</span>
+                </figcaption>
+              </figure>
+              <figure class="hero-swatch swatch-brown">
+                <div class="hero-swatch-chip"></div>
+                <figcaption>
+                  <span class="hero-swatch-no">03</span>
+                  <span class="hero-swatch-name">웜브라운 프리미엄</span>
+                  <span class="hero-swatch-en">Warm Brown</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -193,111 +184,27 @@
         </div>
       </section>
 
-      <!-- 포트폴리오 (시공 사례 · 준비 중 플레이스홀더) -->
+      <!-- 포트폴리오 (실제 시공 사진 아카이브 — 사진 준비 전에는 1줄 안내) -->
       <section class="section section-alt" id="portfolio-gallery">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">PORTFOLIO</span>
             <h2>시공 포트폴리오</h2>
-            <p>집순이도배가 실제로 시공한 현장 사진을 이곳에 차례로 올릴 예정입니다.</p>
           </div>
 
           <!--
-            [포트폴리오 사진 넣는 방법]
-            각 카드의 .portfolio-thumb 안에 아래처럼 <img> 를 넣으면 준비 중 디자인이 사진으로 바뀝니다.
-
-            <div class="portfolio-thumb">
-              <img src="images/apartment-1.jpg" alt="대구 수성구 아파트 전체 실크도배 시공 사진" loading="lazy" />
-            </div>
-
-            - 사진 파일은 GitHub 저장소에 images 폴더를 만들어 업로드하세요.
-            - 권장 비율: 4:3 (예: 1200 × 900px) / 파일명은 영문·숫자로.
-            - 카드 수는 자유롭게 늘리거나 줄여도 됩니다.
+            [포트폴리오 사진 추가 방법]
+            아래 스크립트의 PORTFOLIO_ITEMS 배열에 항목을 추가하면 이 자리에 카드가 그려집니다.
+            예) { tag: '아파트 전체 도배', title: '수성구 34평 실크', desc: '...', image: 'images/apartment-1.jpg' }
+            - 사진 파일은 GitHub 저장소에 images 폴더를 만들어 업로드하세요. (권장 비율 4:3)
+            - 사진이 비어 있는 동안에는 1줄 아카이브 안내만 표시됩니다.
           -->
-          <div class="portfolio-grid">
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-1">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">아파트 전체 도배</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>실제 시공 사진이 올라오면 이곳에 보여드릴게요.</p>
-              </div>
-            </article>
+          <div class="portfolio-grid" id="portfolioGrid" hidden></div>
 
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-2">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">거실·부분 도배</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>한 면 도배, 포인트 벽 시공 사례를 준비하고 있습니다.</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-3">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">원룸 · 오피스텔</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>입주 전 원룸·오피스텔 도배 사례를 준비하고 있습니다.</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-4">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">주택 · 빌라</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>주택·빌라 구조에 맞춘 시공 사례를 준비하고 있습니다.</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-5">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">고급 실크 · 프리미엄</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>고급 실크·프리미엄 벽지 시공 사례를 준비하고 있습니다.</p>
-              </div>
-            </article>
-
-            <article class="portfolio-card">
-              <div class="portfolio-thumb pb-6">
-                <span class="placeholder-badge">준비 중</span>
-                <span class="placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg>
-                </span>
-              </div>
-              <div class="portfolio-info">
-                <span class="tag">천장 · 밑작업</span>
-                <h3>시공 사례 준비 중입니다</h3>
-                <p>천장초배·부직포·퍼티 밑작업 현장 사례를 준비하고 있습니다.</p>
-              </div>
-            </article>
+          <div class="portfolio-archive" id="portfolioArchive" role="note" aria-label="시공 사진 아카이브 안내">
+            <span class="pa-label">ARCHIVE</span>
+            <span class="pa-text">실제 시공 사진을 정리해 이곳에 순차적으로 업데이트하고 있습니다.</span>
+            <span class="pa-count" aria-hidden="true">00</span>
           </div>
         </div>
       </section>
@@ -350,71 +257,42 @@
          탭 2 · 견적계산
          ============================================================ -->
     <section class="tab-panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" hidden>
-      <section class="section">
+      <section class="section calc-section">
         <div class="container">
-          <div class="section-head">
+          <div class="section-head calc-head">
             <span class="eyebrow">QUICK ESTIMATE</span>
             <h2>견적계산</h2>
-            <p>아파트 이름(또는 주소)과 평수, 시공부분, 벽지를 선택하면 <strong>참고 예상 금액</strong>을 바로 계산해 드립니다. 각 항목은 체크박스로 선택·해제할 수 있어요. 고객 연락처와 시공 희망 날짜, 원하는 스타일의 참고 링크·사진 파일명까지 문자 상담 문구와 사장님 견적서로 넘기기에 함께 담깁니다.</p>
+            <p>평수와 시공부분, 벽지만 고르면 <strong>참고 예상 금액</strong>을 바로 확인할 수 있습니다. 각 항목은 체크박스로 선택·해제할 수 있어요.</p>
           </div>
 
-          <div class="calc-wrap">
-            <!-- 입력 폼 -->
-            <div class="calc-form" id="calcForm">
+          <div class="calc-layout">
 
-              <!-- 1. 시공 위치 · 평수 · 고객 정보 -->
+            <!-- 01 · 필수 조건 -->
+            <div class="calc-step calc-required">
+              <div class="calc-step-head">
+                <span class="calc-step-no">01</span>
+                <div>
+                  <h3 class="calc-step-title">필수 조건</h3>
+                  <p class="calc-step-desc">세 가지만 선택하면 예상 금액이 계산됩니다.</p>
+                </div>
+              </div>
+
+              <!-- 평수 -->
               <fieldset class="field-group">
-                <legend><span class="num">1</span>시공 위치 · 평수 · 고객 정보</legend>
-                <div class="form-grid">
-                  <div class="form-field">
-                    <label for="calcAddress">아파트 이름 또는 주택 주소</label>
-                    <input type="text" id="calcAddress" placeholder="예: 대구 수성구 ○○아파트 / 경북 칠곡군 ○○주택" autocomplete="off" />
+                <legend>평수</legend>
+                <div class="form-field">
+                  <label for="calcPyeong">평수 (공급면적)</label>
+                  <div class="input-unit">
+                    <input type="number" id="calcPyeong" placeholder="예: 34" min="1" step="1" inputmode="numeric" />
+                    <span>평</span>
                   </div>
-                  <div class="form-field">
-                    <label for="calcPyeong">평수 (공급면적)</label>
-                    <div class="input-unit">
-                      <input type="number" id="calcPyeong" placeholder="예: 34" min="1" step="1" inputmode="numeric" />
-                      <span>평</span>
-                    </div>
-                    <p class="form-hint">공급면적 기준으로 입력해 주세요. (예: 34평 아파트 → 34)</p>
-                  </div>
-                  <div class="form-field">
-                    <label for="calcPhone">고객 연락처 <span class="opt">(선택)</span></label>
-                    <input type="tel" id="calcPhone" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="off" />
-                  </div>
-                  <div class="form-field">
-                    <label id="calcCalLabel">시공 희망 날짜 <span class="opt">(선택)</span></label>
-                    <input type="date" id="calcWorkDate" hidden />
-                    <div class="cal-widget" id="calcCal" aria-labelledby="calcCalLabel">
-                      <div class="cal-head">
-                        <button type="button" class="cal-nav" id="calcCalPrev" aria-label="이전 달 보기">‹</button>
-                        <div class="cal-month" id="calcCalMonth" aria-live="polite">-</div>
-                        <button type="button" class="cal-nav" id="calcCalNext" aria-label="다음 달 보기">›</button>
-                      </div>
-                      <div class="cal-weekdays" aria-hidden="true">
-                        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
-                      </div>
-                      <div class="cal-grid" id="calcCalGrid" role="group" aria-label="시공 가능한 날짜 선택"></div>
-                      <div class="cal-foot">
-                        <div class="cal-legend" aria-hidden="true">
-                          <span><i class="cal-dot dot-ok"></i>시공 가능</span>
-                          <span><i class="cal-dot dot-off"></i>시공 불가</span>
-                          <span><i class="cal-dot dot-sel"></i>선택</span>
-                        </div>
-                        <div class="cal-selected-row">
-                          <span class="cal-selected is-empty" id="calcCalSelected">선택한 날짜가 없습니다.</span>
-                          <button type="button" class="cal-clear" id="calcCalClear" hidden>선택 해제</button>
-                        </div>
-                        <p class="cal-note" id="calcCalNote"></p>
-                      </div>
-                    </div>
-                  </div>
+                  <p class="form-hint">공급면적 기준으로 입력해 주세요. (예: 34평 아파트 → 34)</p>
                 </div>
               </fieldset>
 
-              <!-- 2. 시공부분 -->
+              <!-- 시공부분 -->
               <fieldset class="field-group">
-                <legend><span class="num">2</span>시공부분 <span class="legend-hint">체크박스로 선택</span></legend>
+                <legend>시공부분 <span class="legend-hint">체크박스로 선택</span></legend>
                 <div class="check-grid four">
                   <label class="check-option">
                     <input type="checkbox" id="scope-ceiling" />
@@ -441,9 +319,9 @@
                 </div>
               </fieldset>
 
-              <!-- 3. 시공벽지 -->
+              <!-- 시공벽지 -->
               <fieldset class="field-group">
-                <legend><span class="num">3</span>시공벽지 <span class="legend-hint">체크박스로 선택</span></legend>
+                <legend>시공벽지 <span class="legend-hint">체크박스로 선택</span></legend>
                 <div class="check-grid">
                   <label class="check-option">
                     <input type="checkbox" id="wp-silk" />
@@ -484,9 +362,9 @@
                 </div>
               </fieldset>
 
-              <!-- 4. 추가 항목 -->
-              <fieldset class="field-group">
-                <legend><span class="num">4</span>추가 항목 <span class="legend-hint">필요한 항목만 체크</span></legend>
+              <!-- 추가 항목 -->
+              <fieldset class="field-group field-group-extra">
+                <legend>추가 항목 <span class="legend-hint">해당 시 선택</span></legend>
 
                 <div class="check-grid">
                   <label class="check-option stack">
@@ -526,85 +404,154 @@
                   </div>
                 </div>
               </fieldset>
-
-              <!-- 5. 원하는 스타일 참고 -->
-              <fieldset class="field-group">
-                <legend><span class="num">5</span>원하는 스타일 참고 <span class="legend-hint">선택</span></legend>
-                <div class="form-grid">
-                  <div class="form-field">
-                    <label for="calcStyleLink">원하는 도배 스타일 참고 링크</label>
-                    <input type="url" id="calcStyleLink" placeholder="예: 인스타그램, 오늘의집, 블로그 주소 (https://...)" inputmode="url" autocomplete="off" />
-                    <p class="form-hint">마음에 드는 도배 사진이나 시공 사례 링크를 붙여넣어 주세요.</p>
-                  </div>
-                  <div class="form-field">
-                    <label for="calcStylePhotos">원하는 도배 스타일 참고 사진 <span class="opt">(여러 장 선택 가능)</span></label>
-                    <input type="file" id="calcStylePhotos" accept="image/*" multiple />
-                    <p class="form-hint">선택한 사진은 화면에서만 미리 보여지며, 문자 상담 시 문자 앱에서 직접 첨부해 발송해 주셔야 해요.</p>
-                    <ul class="photo-preview" id="calcPhotoPreview" aria-live="polite"></ul>
-                    <p class="photo-guide" id="calcPhotoGuide" hidden>선택한 사진은 문자 앱이 열린 뒤 함께 첨부해 발송해 주세요.</p>
-                  </div>
-                </div>
-              </fieldset>
             </div>
 
-            <!-- 결과 -->
-            <aside class="calc-result" aria-label="견적계산 결과">
-              <p class="result-label">참고 예상 금액</p>
-              <p class="result-price" id="resultPrice" aria-live="polite">
-                <span class="price-placeholder">평수와 시공 조건을 입력해 주세요</span>
-              </p>
-              <p class="result-disclaimer">
-                ※ 현장 상태·벽지 등급·철거 여부 등에 따라 달라질 수 있는 참고 금액입니다.<br />
-                정확한 금액은 현장 확인 후 안내해 드립니다.
-              </p>
+            <!-- 결과 + 유의사항 + 추가금 안내 -->
+            <div class="calc-result-col">
+              <aside class="calc-result" aria-label="견적계산 결과">
+                <p class="result-label">참고 예상 금액</p>
+                <p class="result-price" id="resultPrice" aria-live="polite">
+                  <span class="price-placeholder">평수와 시공 조건을 입력해 주세요</span>
+                </p>
+                <p class="result-disclaimer">
+                  ※ 현장 상태·벽지 등급·철거 여부 등에 따라 달라질 수 있는 참고 금액입니다.<br />
+                  정확한 금액은 현장 확인 후 안내해 드립니다.
+                </p>
 
-              <ul class="result-summary" id="resultSummary"></ul>
+                <ul class="result-summary" id="resultSummary"></ul>
 
-              <div class="result-actions">
-                <a class="btn btn-primary" id="smsInquiry" href="sms:010-7705-3704">
+                <div class="result-actions">
+                  <a class="btn btn-primary" id="smsInquiry" href="sms:010-7705-3704">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    이 조건으로 문자 상담하기
+                  </a>
+                  <a class="btn btn-tel-outline" href="tel:010-7705-3704">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    전화 상담
+                  </a>
+                </div>
+              </aside>
+
+              <!-- ===== 유의사항 (빨간 글씨 강조) ===== -->
+              <div class="notice-box" role="note" aria-label="견적계산 유의사항">
+                <h3 class="notice-title">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <path d="M12 9v4M12 17h.01" />
                   </svg>
-                  이 조건으로 문자 상담하기
-                </a>
-                <a class="btn btn-tel-outline" href="tel:010-7705-3704">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                  전화로 바로 상담하기
-                </a>
-                <a class="btn btn-tel-outline" id="toEstimate" href="estimate.html">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <path d="M14 2v6h6M8 13h8M8 17h8M8 9h2" />
-                  </svg>
-                  사장님 견적서로 넘기기 (값 미리 채우기) →
-                </a>
-                <button class="btn btn-copy" type="button" id="copyInquiryBtn">문의 문구만 복사하기</button>
+                  꼭 확인해 주세요 · 유의사항
+                </h3>
+                <ul>
+                  <li>실크 선택 시 천장은 일반 실크천장지 사용 기준이며, 벽과 천장 같은 벽지로 시공할 시 금액이 추가됩니다.</li>
+                  <li>천장초배 시 금액 30만원이 추가됩니다.</li>
+                  <li>무퍼티 작업 기준이며, 퍼티작업 추가 시 현장 상황에 따라 부분퍼티와 전체퍼티로 나뉘며 각 작업별 추가 금액은 벽지 제거 후 추후 상의하여 진행합니다.</li>
+                  <li>펜트리, 드레스룸 제외 견적입니다. 펜트리, 드레스룸 크기에 따라 금액이 추가되며, 기존의 시스템장 탈거 및 설치 시 각 10만원의 금액이 추가됩니다.</li>
+                </ul>
               </div>
-            </aside>
-          </div>
 
-          <!-- ===== 유의사항 (빨간 글씨 강조) ===== -->
-          <div class="notice-box" role="note" aria-label="견적계산 유의사항">
-            <h3 class="notice-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-                <path d="M12 9v4M12 17h.01" />
-              </svg>
-              꼭 확인해 주세요 · 유의사항
-            </h3>
-            <ul>
-              <li>실크 선택 시 천장은 일반 실크천장지 사용 기준이며, 벽과 천장 같은 벽지로 시공할 시 금액이 추가됩니다.</li>
-              <li>천장초배 시 금액 30만원이 추가됩니다.</li>
-              <li>무퍼티 작업 기준이며, 퍼티작업 추가 시 현장 상황에 따라 부분퍼티와 전체퍼티로 나뉘며 각 작업별 추가 금액은 벽지 제거 후 추후 상의하여 진행합니다.</li>
-              <li>펜트리, 드레스룸 제외 견적입니다. 펜트리, 드레스룸 크기에 따라 금액이 추가되며, 기존의 시스템장 탈거 및 설치 시 각 10만원의 금액이 추가됩니다.</li>
-            </ul>
-          </div>
+              <!-- 추가금 안내 -->
+              <div class="extra-fee-box" aria-label="추가금 안내">
+                <h3 class="extra-fee-title">추가금 안내</h3>
+                <ul class="extra-fee-list">
+                  <li><span>천장초배</span><strong>+300,000원</strong></li>
+                  <li><span>부자재 (30평 미만 / 30평 이상)</span><strong>+100,000원 / +150,000원</strong></li>
+                  <li><span>시스템장 탈거 · 설치 (각)</span><strong>+100,000원</strong></li>
+                  <li><span>퍼티작업 (부분 / 전체)</span><strong>상담 후 결정</strong></li>
+                </ul>
+                <p class="extra-fee-note">※ 위 금액은 참고용 예상 범위이며, 실제 견적은 현장 확인 후 확정됩니다.</p>
+              </div>
+            </div>
 
-          <p class="calc-hint" style="margin-top: 14px; text-align: left;">
-            ※ 위 금액은 참고용 예상 범위이며, 실제 견적은 현장 확인 후 확정됩니다. ‘사장님 견적서로 넘기기’를 누르면 이 조건이 견적서 작성 페이지(estimate.html)에 미리 채워집니다.
-          </p>
+            <!-- 02 · 추가 정보 (선택) -->
+            <div class="calc-step calc-optional">
+              <div class="calc-step-head">
+                <span class="calc-step-no">02</span>
+                <div>
+                  <h3 class="calc-step-title">추가 정보 <span class="calc-step-opt">선택</span></h3>
+                  <p class="calc-step-desc">입력한 내용은 문자 상담 문구에 함께 담겨 상담이 더 빨라집니다.</p>
+                </div>
+              </div>
+
+              <details class="opt-acc" id="accLocation">
+                <summary>
+                  <span class="opt-acc-title">시공 위치 · 연락처</span>
+                  <span class="opt-acc-value" id="accLocationValue">미입력</span>
+                </summary>
+                <div class="opt-acc-body">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="calcAddress">아파트 이름 또는 주택 주소</label>
+                      <input type="text" id="calcAddress" placeholder="예: 대구 수성구 ○○아파트 / 경북 칠곡군 ○○주택" autocomplete="off" />
+                    </div>
+                    <div class="form-field">
+                      <label for="calcPhone">고객 연락처 <span class="opt">(선택)</span></label>
+                      <input type="tel" id="calcPhone" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="off" />
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="opt-acc" id="accDate">
+                <summary>
+                  <span class="opt-acc-title">시공 희망 날짜</span>
+                  <span class="opt-acc-value" id="accDateValue">미선택</span>
+                </summary>
+                <div class="opt-acc-body">
+                  <input type="date" id="calcWorkDate" hidden />
+                  <div class="cal-widget" id="calcCal" aria-label="시공 희망 날짜 선택">
+                    <div class="cal-head">
+                      <button type="button" class="cal-nav" id="calcCalPrev" aria-label="이전 달 보기">‹</button>
+                      <div class="cal-month" id="calcCalMonth" aria-live="polite">-</div>
+                      <button type="button" class="cal-nav" id="calcCalNext" aria-label="다음 달 보기">›</button>
+                    </div>
+                    <div class="cal-weekdays" aria-hidden="true">
+                      <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+                    </div>
+                    <div class="cal-grid" id="calcCalGrid" role="group" aria-label="시공 가능한 날짜 선택"></div>
+                    <div class="cal-foot">
+                      <div class="cal-legend" aria-hidden="true">
+                        <span><i class="cal-dot dot-ok"></i>시공 가능</span>
+                        <span><i class="cal-dot dot-off"></i>시공 불가</span>
+                        <span><i class="cal-dot dot-sel"></i>선택</span>
+                      </div>
+                      <div class="cal-selected-row">
+                        <span class="cal-selected is-empty" id="calcCalSelected">선택한 날짜가 없습니다.</span>
+                        <button type="button" class="cal-clear" id="calcCalClear" hidden>선택 해제</button>
+                      </div>
+                      <p class="cal-note" id="calcCalNote"></p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="opt-acc" id="accStyle">
+                <summary>
+                  <span class="opt-acc-title">원하는 스타일 참고</span>
+                  <span class="opt-acc-value" id="accStyleValue">미입력</span>
+                </summary>
+                <div class="opt-acc-body">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="calcStyleLink">원하는 도배 스타일 참고 링크</label>
+                      <input type="url" id="calcStyleLink" placeholder="예: 인스타그램, 오늘의집, 블로그 주소 (https://...)" inputmode="url" autocomplete="off" />
+                      <p class="form-hint">마음에 드는 도배 사진이나 시공 사례 링크를 붙여넣어 주세요.</p>
+                    </div>
+                    <div class="form-field">
+                      <label for="calcStylePhotos">원하는 도배 스타일 참고 사진 <span class="opt">(여러 장 선택 가능)</span></label>
+                      <input type="file" id="calcStylePhotos" accept="image/*" multiple />
+                      <p class="form-hint">선택한 사진은 화면에서만 미리 보여지며, 문자 상담 시 문자 앱에서 직접 첨부해 발송해 주셔야 해요.</p>
+                      <ul class="photo-preview" id="calcPhotoPreview" aria-live="polite"></ul>
+                      <p class="photo-guide" id="calcPhotoGuide" hidden>선택한 사진은 문자 앱이 열린 뒤 함께 첨부해 발송해 주세요.</p>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
         </div>
       </section>
     </section>
@@ -747,7 +694,7 @@
             <a href="#portfolio" data-tab-link="portfolio">포트폴리오</a>
             <a href="#calc" data-tab-link="calc">견적계산</a>
             <a href="#contact" data-tab-link="contact">문의</a>
-            <a class="owner-link" href="estimate.html">사장님 견적서 작성 →</a>
+            <a class="owner-link" href="estimate.html">사장님 관리(estimate.html)</a>
           </nav>
         </div>
       </div>
@@ -962,9 +909,7 @@
       matOver: $('mat-over'),
       priceBox: $('resultPrice'),
       summary: $('resultSummary'),
-      smsBtn: $('smsInquiry'),
-      toEstimate: $('toEstimate'),
-      copyBtn: $('copyInquiryBtn')
+      smsBtn: $('smsInquiry')
     };
 
     function fmtWon(n) {
@@ -1450,19 +1395,18 @@
         el.priceBox.innerHTML = '<span class="price-placeholder">평수와 시공 조건을 입력해 주세요</span>';
       }
 
-      const rows = [
-        ['시공 위치', s.address || '-'],
-        ['고객 연락처', s.phone || '-'],
-        ['시공 희망 날짜', s.workDate ? formatDateKorean(s.workDate) : '-'],
-        ['평수', s.pyeong ? s.pyeong + '평' : '-'],
-        ['시공부분', s.scope ? scopeText(s) : '-'],
-        ['시공벽지', s.wpType ? PRICING[s.wpType].label + (s.sub ? ' · ' + s.sub : ' (세부 종류 선택 필요)') : '-'],
-        ['참고 스타일 링크', s.styleLink || '-'],
-        ['참고 스타일 사진', s.stylePhotos && s.stylePhotos.length ? s.stylePhotos.join(', ') : '-'],
-        ['천장초배', ex.ceilingPrep],
-        ['퍼티작업', ex.putty],
-        ['부자재비', ex.materials]
-      ];
+      const rows = [];
+      if (s.pyeong) rows.push(['평수', s.pyeong + '평']);
+      if (s.scope) rows.push(['시공부분', scopeText(s)]);
+      if (s.wpType) rows.push(['시공벽지', PRICING[s.wpType].label + (s.sub ? ' · ' + s.sub : ' (세부 종류 선택 필요)')]);
+      if (s.ceilingPrep) rows.push(['천장초배', ex.ceilingPrep]);
+      if (s.putty) rows.push(['퍼티작업', ex.putty]);
+      if (s.materials) rows.push(['부자재비', ex.materials]);
+      if (s.address) rows.push(['시공 위치', s.address]);
+      if (s.phone) rows.push(['고객 연락처', s.phone]);
+      if (s.workDate) rows.push(['시공 희망 날짜', formatDateKorean(s.workDate)]);
+      if (s.styleLink) rows.push(['참고 스타일 링크', s.styleLink]);
+      if (s.stylePhotos && s.stylePhotos.length) rows.push(['참고 스타일 사진', s.stylePhotos.join(', ')]);
 
       let summaryHtml = rows.map(function (r) {
         return '<li><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></li>';
@@ -1475,22 +1419,30 @@
           '<li class="summary-total"><span class="k">추가 항목</span><span class="v">' +
           escapeHtml(est.extra ? '+' + fmtWon(est.extra) : '0원') + '</span></li>';
       } else {
-        summaryHtml += '<li class="summary-guide">주소·평수 입력 후 시공부분과 벽지를 체크하면 예상 금액이 표시됩니다.</li>';
+        summaryHtml += '<li class="summary-guide">평수 입력 후 시공부분과 벽지를 선택하면 예상 금액이 표시됩니다.</li>';
       }
       el.summary.innerHTML = summaryHtml;
 
       currentInquiryText = buildInquiryText(s, est);
       el.smsBtn.href = 'sms:' + SITE_CONFIG.phone + '?body=' + encodeURIComponent(currentInquiryText);
 
-      if (est.valid) {
-        el.toEstimate.href = buildPrefillLink(s, est);
-        el.toEstimate.classList.remove('is-disabled');
-        el.toEstimate.setAttribute('aria-disabled', 'false');
-      } else {
-        el.toEstimate.href = 'estimate.html';
-        el.toEstimate.classList.add('is-disabled');
-        el.toEstimate.setAttribute('aria-disabled', 'true');
-      }
+      updateAccordionSummaries(s);
+    }
+
+    function updateAccordionSummaries(s) {
+      const setText = function (id, text) {
+        const node = $(id);
+        if (node) node.textContent = text;
+      };
+      const locParts = [];
+      if (s.address) locParts.push(s.address);
+      if (s.phone) locParts.push(s.phone);
+      setText('accLocationValue', locParts.length ? locParts.join(' · ') : '미입력');
+      setText('accDateValue', s.workDate ? formatDateWithWeekday(s.workDate) : '미선택');
+      const styleParts = [];
+      if (s.styleLink) styleParts.push('링크');
+      if (s.stylePhotos && s.stylePhotos.length) styleParts.push('사진 ' + s.stylePhotos.length + '장');
+      setText('accStyleValue', styleParts.length ? styleParts.join(' · ') : '미입력');
     }
 
     function escapeHtml(str) {
@@ -1638,58 +1590,41 @@
       updateEstimate();
     });
 
-    // 사장님 견적서로 넘기기 (미입력 상태 방지)
-    el.toEstimate.addEventListener('click', function (e) {
-      if (!currentValid) {
-        e.preventDefault();
-        showToast('평수·시공부분·벽지를 먼저 선택해 주세요.');
+    /* =========================================================
+       시공 포트폴리오 (실제 시공 사진 아카이브)
+       - 실제 시공 사진이 준비되면 아래 PORTFOLIO_ITEMS 배열에 항목을 추가하세요.
+       - 비어 있는 동안에는 1줄 아카이브 안내만 표시됩니다.
+       예) { tag: '아파트 전체 도배', title: '수성구 34평 실크', desc: '시공 설명', image: 'images/apartment-1.jpg' }
+       ========================================================= */
+    const PORTFOLIO_ITEMS = [];
+
+    (function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      const archive = document.getElementById('portfolioArchive');
+      if (!grid || !archive) return;
+      if (!PORTFOLIO_ITEMS.length) {
+        grid.hidden = true;
+        archive.hidden = false;
+        return;
       }
-    });
-
-    // 문의 문구 복사
-    if (el.copyBtn) {
-      el.copyBtn.addEventListener('click', function () {
-        const done = function () {
-          el.copyBtn.textContent = '문의 문구가 복사되었어요 ✓';
-          setTimeout(function () { el.copyBtn.textContent = '문의 문구만 복사하기'; }, 2200);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(currentInquiryText).then(done).catch(function () {
-            fallbackCopy(currentInquiryText); done();
-          });
-        } else {
-          fallbackCopy(currentInquiryText); done();
-        }
-      });
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    // 간단한 토스트 (견적계산 탭용)
-    let toastTimer = null;
-    function showToast(msg) {
-      let toast = document.getElementById('toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'toast';
-        toast.className = 'toast';
-        toast.setAttribute('role', 'status');
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
-    }
+      archive.hidden = true;
+      grid.hidden = false;
+      grid.innerHTML = PORTFOLIO_ITEMS.map(function (item) {
+        const thumb = item.image
+          ? '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title || '집순이도배 시공 사례') + '" loading="lazy" />'
+          : '<span class="placeholder-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="m21 15-5-5L5 21" /></svg></span>';
+        return (
+          '<article class="portfolio-card">' +
+            '<div class="portfolio-thumb">' + thumb + '</div>' +
+            '<div class="portfolio-info">' +
+              (item.tag ? '<span class="tag">' + escapeHtml(item.tag) + '</span>' : '') +
+              '<h3>' + escapeHtml(item.title || '시공 사례') + '</h3>' +
+              (item.desc ? '<p>' + escapeHtml(item.desc) + '</p>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    })();
 
     // 초기 계산
     initCalcCalendar();
