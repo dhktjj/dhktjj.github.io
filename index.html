@@ -119,6 +119,24 @@
         </div>
       </div>
 
+      <!-- 신뢰 포인트 스트립 -->
+      <div class="trust-strip" aria-label="집순이도배 신뢰 포인트">
+        <div class="container trust-strip-inner">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            사장님 1:1 직접 시공
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5z" /><path d="m9 12 2 2 4-4" /></svg>
+            1년 무상 A/S
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.7 3.4 1.8 5.8L12 14.6 6.9 18l1.8-5.8L4 8.8h6.1z" /></svg>
+            추가금 사전 안내
+          </span>
+        </div>
+      </div>
+
       <!-- 시공 강점 -->
       <section class="section" id="strengths">
         <div class="container">
@@ -184,28 +202,14 @@
         </div>
       </section>
 
-      <!-- 포트폴리오 (실제 시공 사진 아카이브 — 사진 준비 전에는 1줄 안내) -->
-      <section class="section section-alt" id="portfolio-gallery">
+      <!-- 포트폴리오 (실제 시공 사진이 준비되면 PORTFOLIO_ITEMS 배열에 추가 → 자동으로 표시됩니다. 비어 있으면 섹션 전체 숨김) -->
+      <section class="section section-alt" id="portfolio-gallery" hidden>
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">PORTFOLIO</span>
             <h2>시공 포트폴리오</h2>
           </div>
-
-          <!--
-            [포트폴리오 사진 추가 방법]
-            아래 스크립트의 PORTFOLIO_ITEMS 배열에 항목을 추가하면 이 자리에 카드가 그려집니다.
-            예) { tag: '아파트 전체 도배', title: '수성구 34평 실크', desc: '...', image: 'images/apartment-1.jpg' }
-            - 사진 파일은 GitHub 저장소에 images 폴더를 만들어 업로드하세요. (권장 비율 4:3)
-            - 사진이 비어 있는 동안에는 1줄 아카이브 안내만 표시됩니다.
-          -->
-          <div class="portfolio-grid" id="portfolioGrid" hidden></div>
-
-          <div class="portfolio-archive" id="portfolioArchive" role="note" aria-label="시공 사진 아카이브 안내">
-            <span class="pa-label">ARCHIVE</span>
-            <span class="pa-text">실제 시공 사진을 정리해 이곳에 순차적으로 업데이트하고 있습니다.</span>
-            <span class="pa-count" aria-hidden="true">00</span>
-          </div>
+          <div class="portfolio-grid" id="portfolioGrid"></div>
         </div>
       </section>
 
@@ -262,18 +266,18 @@
           <div class="section-head calc-head">
             <span class="eyebrow">QUICK ESTIMATE</span>
             <h2>견적계산</h2>
-            <p>평수와 시공부분, 벽지만 고르면 <strong>참고 예상 금액</strong>을 바로 확인할 수 있습니다. 각 항목은 체크박스로 선택·해제할 수 있어요.</p>
+            <p>1단계부터 3단계까지 순서대로 고르면 <strong>참고 예상 금액</strong>이 바로 계산됩니다. 입력하는 동안 예상 금액은 화면 아래에 항상 표시됩니다.</p>
           </div>
 
           <div class="calc-layout">
 
-            <!-- 01 · 필수 조건 -->
-            <div class="calc-step calc-required">
+            <!-- STEP 01 -->
+            <section class="calc-step calc-step-1" aria-labelledby="calcStep1Title">
               <div class="calc-step-head">
-                <span class="calc-step-no">01</span>
+                <span class="calc-step-no" aria-hidden="true">01</span>
                 <div>
-                  <h3 class="calc-step-title">필수 조건</h3>
-                  <p class="calc-step-desc">세 가지만 선택하면 예상 금액이 계산됩니다.</p>
+                  <h3 class="calc-step-title" id="calcStep1Title">평수와 시공부분</h3>
+                  <p class="calc-step-desc">공급면적과 시공할 범위를 먼저 알려주세요.</p>
                 </div>
               </div>
 
@@ -318,6 +322,17 @@
                   <input type="text" id="scopeEtc" placeholder="예: 거실 한 면, 안방 벽면, 주방 벽 등" autocomplete="off" />
                 </div>
               </fieldset>
+            </section>
+
+            <!-- STEP 02 -->
+            <section class="calc-step calc-step-2" aria-labelledby="calcStep2Title">
+              <div class="calc-step-head">
+                <span class="calc-step-no" aria-hidden="true">02</span>
+                <div>
+                  <h3 class="calc-step-title" id="calcStep2Title">벽지와 추가 항목</h3>
+                  <p class="calc-step-desc">벽지 종류를 고르면 예상 금액이 계산됩니다.</p>
+                </div>
+              </div>
 
               <!-- 시공벽지 -->
               <fieldset class="field-group">
@@ -404,18 +419,17 @@
                   </div>
                 </div>
               </fieldset>
-            </div>
+            </section>
 
             <!-- 결과 + 유의사항 + 추가금 안내 -->
-            <div class="calc-result-col">
+            <section class="calc-result-col" aria-label="예상 금액과 유의사항">
               <aside class="calc-result" aria-label="견적계산 결과">
                 <p class="result-label">참고 예상 금액</p>
                 <p class="result-price" id="resultPrice" aria-live="polite">
                   <span class="price-placeholder">평수와 시공 조건을 입력해 주세요</span>
                 </p>
                 <p class="result-disclaimer">
-                  ※ 현장 상태·벽지 등급·철거 여부 등에 따라 달라질 수 있는 참고 금액입니다.<br />
-                  정확한 금액은 현장 확인 후 안내해 드립니다.
+                  ※ 현장 상태·벽지 등급·철거 여부 등에 따라 달라질 수 있는 참고 금액입니다. 정확한 금액은 현장 확인 후 안내해 드립니다.
                 </p>
 
                 <ul class="result-summary" id="resultSummary"></ul>
@@ -464,14 +478,14 @@
                 </ul>
                 <p class="extra-fee-note">※ 위 금액은 참고용 예상 범위이며, 실제 견적은 현장 확인 후 확정됩니다.</p>
               </div>
-            </div>
+            </section>
 
-            <!-- 02 · 추가 정보 (선택) -->
-            <div class="calc-step calc-optional">
+            <!-- STEP 03 · 추가 정보 (선택) -->
+            <section class="calc-step calc-step-3 calc-optional" aria-labelledby="calcStep3Title">
               <div class="calc-step-head">
-                <span class="calc-step-no">02</span>
+                <span class="calc-step-no" aria-hidden="true">03</span>
                 <div>
-                  <h3 class="calc-step-title">추가 정보 <span class="calc-step-opt">선택</span></h3>
+                  <h3 class="calc-step-title" id="calcStep3Title">추가 정보 <span class="calc-step-opt">선택</span></h3>
                   <p class="calc-step-desc">입력한 내용은 문자 상담 문구에 함께 담겨 상담이 더 빨라집니다.</p>
                 </div>
               </div>
@@ -550,10 +564,24 @@
                   </div>
                 </div>
               </details>
-            </div>
+            </section>
           </div>
         </div>
       </section>
+
+      <!-- 실시간 예상 금액 바 (화면 하단 고정) -->
+      <div class="calc-sticky" id="calcSticky" aria-label="실시간 예상 금액">
+        <div class="calc-sticky-inner container">
+          <div class="calc-sticky-info">
+            <span class="calc-sticky-label">참고 예상 금액</span>
+            <strong class="calc-sticky-price" id="stickyPrice" aria-live="polite">조건을 입력해 주세요</strong>
+          </div>
+          <div class="calc-sticky-actions">
+            <a class="btn btn-primary" id="stickySms" href="sms:010-7705-3704">문자 상담</a>
+            <a class="btn btn-sticky-tel" href="tel:010-7705-3704">전화 상담</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -1426,6 +1454,16 @@
       currentInquiryText = buildInquiryText(s, est);
       el.smsBtn.href = 'sms:' + SITE_CONFIG.phone + '?body=' + encodeURIComponent(currentInquiryText);
 
+      // 하단 고정 실시간 예상 금액 바
+      const stickyPrice = $('stickyPrice');
+      if (stickyPrice) {
+        stickyPrice.textContent = est.valid
+          ? '약 ' + fmtWon(est.min) + ' ~ ' + fmtWon(est.max)
+          : '조건을 입력해 주세요';
+      }
+      const stickySms = $('stickySms');
+      if (stickySms) stickySms.href = el.smsBtn.href;
+
       updateAccordionSummaries(s);
     }
 
@@ -1600,15 +1638,14 @@
 
     (function renderPortfolio() {
       const grid = document.getElementById('portfolioGrid');
-      const archive = document.getElementById('portfolioArchive');
-      if (!grid || !archive) return;
+      const section = document.getElementById('portfolio-gallery');
+      if (!grid || !section) return;
       if (!PORTFOLIO_ITEMS.length) {
-        grid.hidden = true;
-        archive.hidden = false;
+        section.hidden = true;
+        grid.innerHTML = '';
         return;
       }
-      archive.hidden = true;
-      grid.hidden = false;
+      section.hidden = false;
       grid.innerHTML = PORTFOLIO_ITEMS.map(function (item) {
         const thumb = item.image
           ? '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title || '집순이도배 시공 사례') + '" loading="lazy" />'
