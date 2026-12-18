@@ -372,8 +372,8 @@
       row.className = 'item-row';
       row.innerHTML =
         '<input type="text" class="item-name" placeholder="예: 거실·방 전체 실크도배" aria-label="항목명" />' +
-        '<input type="text" class="item-qty" inputmode="decimal" placeholder="24" aria-label="수량" />' +
-        '<input type="text" class="item-price" inputmode="numeric" placeholder="85,000" aria-label="단가" />' +
+        '<input type="text" class="item-qty" inputmode="decimal" placeholder="예: 24" aria-label="수량" />' +
+        '<input type="text" class="item-price" inputmode="numeric" placeholder="예: 85,000" aria-label="단가" />' +
         '<button type="button" class="btn-icon item-remove" aria-label="이 항목 삭제" title="삭제">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>' +
         '</button>' +
@@ -613,6 +613,7 @@
     }
 
     function showErrorView() {
+      document.body.classList.add('error-view');
       els.appLayout.hidden = true;
       els.errorView.hidden = false;
       document.title = '집순이도배 | 견적서를 불러올 수 없습니다';

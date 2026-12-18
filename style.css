@@ -1925,8 +1925,9 @@ body.page-estimate {
   color: var(--green-dark);
 }
 
-/* 고객용 뷰 */
-body.customer-view .owner-only {
+/* 고객용 뷰 / 오류 화면 */
+body.customer-view .owner-only,
+body.error-view .owner-only {
   display: none !important;
 }
 
@@ -2019,9 +2020,35 @@ body.customer-view .quote-toolbar {
 }
 
 @media (max-width: 520px) {
-  .item-row,
+  /* 모바일에서는 항목 행을 2줄로 쌓아 입력칸을 넓게 */
   .item-head {
-    grid-template-columns: 1fr 56px 86px 30px;
+    display: none;
+  }
+
+  .item-row {
+    grid-template-columns: 1fr 1fr 32px;
+    grid-template-areas:
+      "name name name"
+      "qty price del";
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .item-row .item-name {
+    grid-area: name;
+  }
+
+  .item-row .item-qty {
+    grid-area: qty;
+  }
+
+  .item-row .item-price {
+    grid-area: price;
+  }
+
+  .item-row .item-remove {
+    grid-area: del;
   }
 
   .quote-sheet {
