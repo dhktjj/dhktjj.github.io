@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!--
+    ============================================================
+    집순이도배 견적서 작성 & 고객 발송 페이지 (estimate.html)
+
+    ▶ 사장님(일반 모드): 왼쪽에서 입력하면 오른쪽 견적서가 실시간으로 완성됩니다.
+       - 견적서 링크 복사  : 입력 내용이 URL(?data=...)에 담긴 공유 링크 생성
+       - PDF 저장 / 인쇄   : A4 1장에 맞춘 인쇄 전용 스타일 적용
+       - 문자로 바로 보내기: 고객 번호로 총액 + 견적서 링크 문자 연결
+
+    ▶ 고객 모드(?data=... 링크로 열림): 입력 폼은 숨겨지고
+       깔끔한 고객용 견적서만 바로 보입니다. (견적서 수정 메뉴 없음)
+
+    ▶ 설정: 아래 스크립트 상단 SITE_CONFIG 에서 전화번호·인스타 링크를 관리합니다.
+    ============================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2e4a3d" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>집순이도배 | 견적서 작성</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e4a3d'/%3E%3Cpath d='M14 46V24l18-10 18 10v22' fill='none' stroke='%23fbf8f2' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 32h36M14 40h36' stroke='%23b98b5e' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-estimate">
+
+  <!-- ===================== 헤더 ===================== -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="집순이도배 홈페이지로 이동">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V9.5L12 4l8 5.5V20" />
+            <path d="M4 13h16M4 16.5h16" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">집순이도배</span>
+          <span class="brand-sub">대구 · 경북 도배 전문</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="index.html">홈페이지</a>
+        <a class="btn btn-primary btn-sm header-call" href="tel:010-7705-3704" aria-label="010-7705-3704로 전화하기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span class="call-label">010-7705-3704</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="estimate-main">
+    <div class="container">
+
+      <!-- 사장님 모드 상단 타이틀 -->
+      <div class="estimate-topbar no-print owner-only">
+        <div class="topbar-title">
+          <h1 class="serif" style="font-size: 26px; letter-spacing: -0.02em; color: var(--green-dark);">견적서 작성</h1>
+          <span class="badge">사장님 전용</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">새 견적서 쓰기</button>
+      </div>
+
+      <!-- 잘못된 링크 안내 -->
+      <div class="error-card" id="errorView" hidden>
+        <h2>견적서를 불러올 수 없습니다</h2>
+        <p>링크가 중간에 잘렸거나 올바르지 않은 주소입니다.<br />문자로 받으신 견적서 링크 전체를 다시 확인해 주세요.</p>
+        <a class="btn btn-primary" href="tel:010-7705-3704">집순이도배에 전화 문의하기</a>
+      </div>
+
+      <div class="estimate-layout" id="appLayout">
+
+        <!-- ===================== 사장님 입력 폼 (고객 모드에서는 숨김) ===================== -->
+        <section class="estimate-form owner-only" id="formPanel" aria-label="견적서 입력">
+
+          <!-- 1. 고객 정보 -->
+          <div class="panel">
+            <h2 class="panel-title"><span class="step-dot">1</span>고객 정보</h2>
+            <div class="form-grid two">
+              <div class="form-field">
+                <label for="customerName">고객명</label>
+                <input type="text" id="customerName" placeholder="예: 홍길동" autocomplete="off" />
+              </div>
+              <div class="form-field">
+                <label for="customerPhone">연락처</label>
+                <input type="tel" id="customerPhone" placeholder="예: 010-1234-5678" inputmode="tel" autocomplete="off" />
+              </div>
+              <div class="form-field span-2">
+                <label for="siteAddress">현장 주소 / 지역</label>
+                <input type="text" id="siteAddress" placeholder="예: 대구 수성구 만촌동 ○○아파트 101동 1203호" autocomplete="off" />
+              </div>
+              <div class="form-field">
+                <label for="workDate">시공일 <span class="opt">(선택)</span></label>
+                <input type="date" id="workDate" />
+              </div>
+              <div class="form-field">
+                <label for="quoteDate">견적일</label>
+                <input type="date" id="quoteDate" />
+              </div>
+              <div class="form-field span-2">
+                <label for="quoteNo">견적번호</label>
+                <input type="text" id="quoteNo" placeholder="예: JS-20261218-01" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 항목별 내역 -->
+          <div class="panel">
+            <h2 class="panel-title"><span class="step-dot">2</span>항목별 내역</h2>
+
+            <div class="item-head" aria-hidden="true">
+              <span>항목명</span>
+              <span>수량</span>
+              <span>단가(원)</span>
+              <span></span>
+            </div>
+            <div class="items-editor" id="itemsEditor"></div>
+
+            <div class="items-footer">
+              <div class="preset-btns" id="presetBtns">
+                <button type="button" class="preset-btn" data-name="전체 실크도배">+ 전체 실크도배</button>
+                <button type="button" class="preset-btn" data-name="전체 합지도배">+ 전체 합지도배</button>
+                <button type="button" class="preset-btn" data-name="부직포 밑작업">+ 부직포 밑작업</button>
+                <button type="button" class="preset-btn" data-name="기존 벽지 철거">+ 기존 벽지 철거</button>
+                <button type="button" class="preset-btn" data-name="부분 도배(한 면)">+ 부분 도배(한 면)</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="addRowBtn">+ 빈 항목 추가</button>
+            </div>
+
+            <div class="total-mini">
+              <span class="label">합계</span>
+              <span class="value" id="totalMini">0원</span>
+            </div>
+          </div>
+
+          <!-- 3. 특이사항 / 안내문 -->
+          <div class="panel">
+            <h2 class="panel-title"><span class="step-dot">3</span>특이사항 · 안내문</h2>
+            <div class="form-field">
+              <label for="notes">견적서 하단에 표시됩니다 (A/S 안내, 유효기간 등)</label>
+              <textarea id="notes" rows="6"></textarea>
+            </div>
+          </div>
+
+          <!-- 4. 고객 발송 -->
+          <div class="panel">
+            <h2 class="panel-title"><span class="step-dot">4</span>고객에게 발송하기</h2>
+            <div class="send-actions">
+              <button type="button" class="btn btn-brown" id="copyLinkBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                견적서 링크 복사
+              </button>
+
+              <button type="button" class="btn btn-secondary" id="printBtnForm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9V2h12v7" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                PDF 저장 / 인쇄
+              </button>
+
+              <button type="button" class="btn btn-primary" id="smsSendBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                문자로 바로 보내기
+              </button>
+            </div>
+
+            <div class="link-output" id="linkOutput">
+              <label for="linkInput">생성된 견적서 링크 (고객에게 이 주소를 보내면 견적서만 보입니다)</label>
+              <div class="link-box">
+                <input type="text" id="linkInput" readonly />
+                <button type="button" class="btn btn-primary btn-sm" id="copyLinkAgainBtn">복사</button>
+              </div>
+              <p class="form-hint" style="margin-top: 6px;">
+                <a id="openCustomerLink" href="#" target="_blank" rel="noopener" style="color: var(--brown); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">↗ 고객이 보는 화면 미리보기</a>
+              </p>
+            </div>
+            <p class="form-hint" style="margin-top: 10px;">입력 내용은 이 기기에 자동 저장됩니다. ‘문자로 바로 보내기’는 연락처를 입력해야 열립니다.</p>
+          </div>
+        </section>
+
+        <!-- ===================== 견적서 시트 (미리보기 겸 고객용 뷰) ===================== -->
+        <section class="quote-preview-wrap" aria-label="견적서">
+          <div class="quote-toolbar no-print">
+            <h2 class="owner-only">실시간 견적서 미리보기</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="printBtnSide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;">
+                <path d="M6 9V2h12v7" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              PDF 저장 / 인쇄
+            </button>
+          </div>
+
+          <article class="quote-sheet" id="quoteSheet" aria-label="집순이도배 견적서"></article>
+
+          <!-- 고객 모드 하단 버튼 -->
+          <div class="customer-cta no-print" id="customerCta" hidden>
+            <a class="btn btn-primary" href="tel:010-7705-3704">전화로 문의하기</a>
+            <a class="btn btn-secondary" id="customerSmsBtn" href="sms:010-7705-3704">문자로 문의하기</a>
+            <button class="btn btn-brown" type="button" id="printBtnCustomer">PDF 저장 / 인쇄</button>
+          </div>
+          <p class="customer-foot no-print" id="customerFoot" hidden>
+            집순이도배 · 대구·경북 출장 도배 · <a href="index.html">홈페이지 보기</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===== 사이트 설정 (여기만 수정하면 됩니다) ===== */
+    const SITE_CONFIG = {
+      phone: '010-7705-3704',
+      // 인스타그램 링크는 확정되면 따옴표 안에 주소를 넣어 주세요.
+      // 비워 두면 고객용 견적서 화면에 인스타그램 링크가 표시되지 않습니다.
+      instagramUrl: ''
+    };
+
+    const DEFAULT_NOTES =
+      '• 본 견적서는 현장 상태와 벽지 등급에 따라 일부 조정될 수 있습니다.\n' +
+      '• 견적 유효기간: 발급일로부터 14일\n' +
+      '• A/S 안내: 시공 완료일로부터 1년 이내 하자(들뜸·이음매 등)는 무상 보수해 드립니다. (사용자 과실 제외)\n' +
+      '• 계약금 및 잔금 일정은 상담 시 안내해 드립니다.';
+
+    const PHONE = SITE_CONFIG.phone;
+
+    /* ---------- DOM ---------- */
+    const $ = function (id) { return document.getElementById(id); };
+    const els = {
+      customerName: $('customerName'),
+      customerPhone: $('customerPhone'),
+      siteAddress: $('siteAddress'),
+      workDate: $('workDate'),
+      quoteDate: $('quoteDate'),
+      quoteNo: $('quoteNo'),
+      notes: $('notes'),
+      itemsEditor: $('itemsEditor'),
+      totalMini: $('totalMini'),
+      quoteSheet: $('quoteSheet'),
+      linkOutput: $('linkOutput'),
+      linkInput: $('linkInput'),
+      openCustomerLink: $('openCustomerLink'),
+      errorView: $('errorView'),
+      appLayout: $('appLayout'),
+      customerCta: $('customerCta'),
+      customerFoot: $('customerFoot'),
+      customerSmsBtn: $('customerSmsBtn'),
+      toast: $('toast')
+    };
+
+    /* ---------- 유틸 ---------- */
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+      if (!m) return iso;
+      return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일';
+    }
+
+    function parseDigits(v) {
+      return String(v || '').replace(/[^\d]/g, '');
+    }
+
+    function parseNumber(v) {
+      const cleaned = String(v || '').replace(/,/g, '').trim();
+      const n = Number(cleaned);
+      return isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function formatNumber(n) {
+      if (!isFinite(n)) return '0';
+      return Math.round(n).toLocaleString('ko-KR');
+    }
+
+    function formatQty(q) {
+      const n = Number(q);
+      if (!isFinite(n) || n === 0) return '';
+      return Number.isInteger(n) ? n.toLocaleString('ko-KR') : n.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+    }
+
+    function normalizePhoneForSms(phone) {
+      let d = parseDigits(phone);
+      if (d.startsWith('82') && d.length > 10) d = '0' + d.slice(2);
+      return d;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2600);
+    }
+
+    function copyText(text, okMsg) {
+      const done = function () { showToast(okMsg || '복사되었어요'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text); done();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    /* =========================================================
+       Base64 (UTF-8 안전) 인코딩 / 디코딩 — 한글 깨짐 방지
+       ========================================================= */
+    function b64EncodeUnicode(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function b64DecodeUnicode(b64url) {
+      let b64 = String(b64url || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    }
+
+    /* =========================================================
+       항목 행 관리
+       ========================================================= */
+    function createItemRow(item) {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML =
+        '<input type="text" class="item-name" placeholder="예: 거실·방 전체 실크도배" aria-label="항목명" />' +
+        '<input type="text" class="item-qty" inputmode="decimal" placeholder="24" aria-label="수량" />' +
+        '<input type="text" class="item-price" inputmode="numeric" placeholder="85,000" aria-label="단가" />' +
+        '<button type="button" class="btn-icon item-remove" aria-label="이 항목 삭제" title="삭제">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>' +
+        '</button>' +
+        '<span class="item-amount" aria-label="금액" style="display:none;"></span>';
+
+      const nameEl = row.querySelector('.item-name');
+      const qtyEl = row.querySelector('.item-qty');
+      const priceEl = row.querySelector('.item-price');
+      const amountEl = row.querySelector('.item-amount');
+
+      if (item) {
+        nameEl.value = item.name || '';
+        qtyEl.value = item.qty != null && item.qty !== '' ? String(item.qty) : '';
+        if (item.price != null && item.price !== '') {
+          priceEl.value = formatNumber(parseNumber(item.price));
+        }
+      }
+
+      // 단가: 숫자만 남기고 천 단위 콤마 표시
+      priceEl.addEventListener('input', function () {
+        const digits = parseDigits(priceEl.value);
+        priceEl.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+        onFormChanged();
+      });
+
+      qtyEl.addEventListener('input', function () {
+        // 숫자와 소수점 하나만 허용
+        let v = qtyEl.value.replace(/[^\d.]/g, '');
+        const firstDot = v.indexOf('.');
+        if (firstDot !== -1) {
+          v = v.slice(0, firstDot + 1) + v.slice(firstDot + 1).replace(/\./g, '');
+        }
+        if (qtyEl.value !== v) qtyEl.value = v;
+        onFormChanged();
+      });
+
+      nameEl.addEventListener('input', onFormChanged);
+
+      row.querySelector('.item-remove').addEventListener('click', function () {
+        row.remove();
+        onFormChanged();
+      });
+
+      // 금액 표시용 저장 (CSS 그리드 4칸에 맞추기 위해 숨김 처리 후 표시 위치 조정)
+      // → 항목 행은 이름/수량/단가/삭제만 보이고, 금액은 각 행 아래가 아닌 우측 합계에서 확인.
+      amountEl.style.display = 'none';
+      row._amountEl = amountEl;
+
+      return row;
+    }
+
+    function addItemRow(item) {
+      els.itemsEditor.appendChild(createItemRow(item));
+      onFormChanged();
+    }
+
+    function getItemsFromDom() {
+      const rows = Array.from(els.itemsEditor.querySelectorAll('.item-row'));
+      return rows.map(function (row) {
+        const name = row.querySelector('.item-name').value.trim();
+        const qtyRaw = row.querySelector('.item-qty').value.trim();
+        const priceRaw = row.querySelector('.item-price').value.trim();
+        const qty = qtyRaw === '' ? '' : parseNumber(qtyRaw);
+        const price = priceRaw === '' ? '' : parseNumber(priceRaw);
+        const amount = (Number(qty) || 0) * (Number(price) || 0);
+        return { name: name, qty: qtyRaw === '' ? '' : qty, price: priceRaw === '' ? '' : price, amount: Math.round(amount) };
+      });
+    }
+
+    /* =========================================================
+       상태 읽기 / 채우기
+       ========================================================= */
+    function readState() {
+      return {
+        v: 1,
+        quoteNo: els.quoteNo.value.trim(),
+        date: els.quoteDate.value,
+        customer: els.customerName.value.trim(),
+        phone: els.customerPhone.value.trim(),
+        address: els.siteAddress.value.trim(),
+        workDate: els.workDate.value,
+        items: getItemsFromDom().map(function (it) {
+          return { name: it.name, qty: it.qty, price: it.price };
+        }),
+        notes: els.notes.value
+      };
+    }
+
+    function hydrateForm(state) {
+      els.quoteNo.value = state.quoteNo || '';
+      els.quoteDate.value = state.date || todayISO();
+      els.customerName.value = state.customer || '';
+      els.customerPhone.value = state.phone || '';
+      els.siteAddress.value = state.address || '';
+      els.workDate.value = state.workDate || '';
+      els.notes.value = state.notes != null ? state.notes : DEFAULT_NOTES;
+
+      els.itemsEditor.innerHTML = '';
+      const items = Array.isArray(state.items) && state.items.length ? state.items : [{ name: '', qty: '', price: '' }];
+      items.forEach(function (it) { els.itemsEditor.appendChild(createItemRow(it)); });
+    }
+
+    /* =========================================================
+       견적서 렌더링
+       ========================================================= */
+    function renderQuote() {
+      const s = readState();
+      const items = getItemsFromDom();
+      const total = items.reduce(function (sum, it) { return sum + it.amount; }, 0);
+
+      els.totalMini.textContent = formatNumber(total) + '원';
+
+      const itemRowsHtml = items.some(function (it) { return it.name || it.qty !== '' || it.price !== ''; })
+        ? items.map(function (it) {
+            if (!it.name && it.qty === '' && it.price === '') return '';
+            return (
+              '<tr>' +
+                '<td>' + (esc(it.name) || '<span style="color:#b5aea2;">(항목명 없음)</span>') + '</td>' +
+                '<td class="num">' + (it.qty === '' ? '-' : esc(formatQty(it.qty))) + '</td>' +
+                '<td class="num">' + (it.price === '' ? '-' : esc(formatNumber(it.price) + '원')) + '</td>' +
+                '<td class="num"><strong>' + esc(formatNumber(it.amount) + '원') + '</strong></td>' +
+              '</tr>'
+            );
+          }).join('')
+        : '<tr class="empty-row"><td colspan="4">항목을 입력하시면 견적 내역이 표시됩니다.</td></tr>';
+
+      const infoRow = function (label, value, cls) {
+        const v = value
+          ? '<span class="v">' + esc(value) + '</span>'
+          : '<span class="v empty">-</span>';
+        return '<div class="q-info-row' + (cls ? ' ' + cls : '') + '"><span class="k">' + label + '</span>' + v + '</div>';
+      };
+
+      const notesHtml = (s.notes || '').trim()
+        ? '<div class="q-notes"><div class="notes-title">안내 및 특이사항</div>' + esc(s.notes.trim()) + '</div>'
+        : '';
+
+      const instagram = (SITE_CONFIG.instagramUrl || '').trim();
+
+      els.quoteSheet.innerHTML =
+        '<div class="q-header">' +
+          '<div class="q-brand">' +
+            '<div class="q-brand-name">집순이도배</div>' +
+            '<div class="q-brand-sub">대구·경북 아파트·주택·원룸·부분도배 전문</div>' +
+          '</div>' +
+          '<div class="q-doc-title">' +
+            '<div class="q-title">견 적 서</div>' +
+            '<div class="q-meta">' + (s.quoteNo ? 'No. ' + esc(s.quoteNo) : '&nbsp;') + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="q-info">' +
+          infoRow('고객명', s.customer) +
+          infoRow('연락처', s.phone) +
+          infoRow('견적일', formatDate(s.date)) +
+          infoRow('시공일', s.workDate ? formatDate(s.workDate) : '협의 후 결정') +
+          infoRow('현장 주소', s.address, 'full') +
+        '</div>' +
+
+        '<table class="q-table">' +
+          '<thead><tr><th>항목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead>' +
+          '<tbody>' + itemRowsHtml + '</tbody>' +
+        '</table>' +
+
+        '<div class="q-total">' +
+          '<span class="label">총 견적 금액</span>' +
+          '<span class="value">' + esc(formatNumber(total)) + '<span class="won">원</span></span>' +
+        '</div>' +
+
+        notesHtml +
+
+        '<div class="q-footer">' +
+          '<span><strong>집순이도배</strong> | 대구·경북 | ' + esc(PHONE) + '</span>' +
+          '<span>전화·문자 상담 환영합니다' + (instagram ? '' : '') + '</span>' +
+        '</div>';
+
+      document.title = customerMode
+        ? ('집순이도배 견적서' + (s.customer ? ' - ' + s.customer : ''))
+        : '집순이도배 | 견적서 작성';
+
+      return { state: s, total: total };
+    }
+
+    /* =========================================================
+       견적서 링크 생성
+       ========================================================= */
+    function buildQuoteLink() {
+      const state = readState();
+      // 빈 항목 제외하고 링크 용량을 줄임
+      state.items = state.items.filter(function (it) {
+        return it.name || (it.qty !== '' && it.qty !== 0) || (it.price !== '' && it.price !== 0);
+      });
+      const encoded = b64EncodeUnicode(JSON.stringify(state));
+      const base = location.href.split('?')[0].split('#')[0];
+      return base + '?data=' + encoded;
+    }
+
+    function updateLinkPreview() {
+      if (!els.linkOutput.classList.contains('show')) return;
+      const link = buildQuoteLink();
+      els.linkInput.value = link;
+      els.openCustomerLink.href = link;
+    }
+
+    /* =========================================================
+       문자 본문 만들기
+       ========================================================= */
+    function buildSmsBody(state, total) {
+      const link = buildQuoteLink();
+      const lines = [
+        '[집순이도배 견적서]',
+        (state.customer ? state.customer + ' 고객님, 요청하신 견적서를 보내드립니다.' : '요청하신 견적서를 보내드립니다.'),
+        '• 총 견적 금액: ' + formatNumber(total) + '원',
+        '• 시공일: ' + (state.workDate ? formatDate(state.workDate) : '협의 후 결정')
+      ];
+      if (state.address) lines.push('• 현장: ' + state.address);
+      lines.push('• 견적서 확인: ' + link);
+      lines.push('문의사항 있으시면 편하게 연락 주세요.');
+      lines.push('집순이도배 ' + PHONE);
+      return lines.join('\n');
+    }
+
+    /* =========================================================
+       모드 구분: 고객 모드(?data=...) / 사장님 모드
+       ========================================================= */
+    let customerMode = false;
+
+    function enterCustomerView() {
+      customerMode = true;
+      document.body.classList.add('customer-view');
+      els.customerCta.hidden = false;
+      els.customerFoot.hidden = false;
+
+      const preview = renderQuote();
+      const smsBody = '[집순이도배 견적서 문의] ' + (preview.state.customer ? preview.state.customer + ' 고객님, ' : '') + '견적서 관련 문의드립니다.';
+      els.customerSmsBtn.href = 'sms:' + PHONE + '?body=' + encodeURIComponent(smsBody);
+    }
+
+    function showErrorView() {
+      els.appLayout.hidden = true;
+      els.errorView.hidden = false;
+      document.title = '집순이도배 | 견적서를 불러올 수 없습니다';
+    }
+
+    function initFromUrl() {
+      const params = new URLSearchParams(location.search);
+      let raw = params.get('data');
+      if (!raw && location.hash.indexOf('#data=') === 0) {
+        raw = location.hash.slice('#data='.length);
+      }
+      if (!raw) return false; // 사장님 모드
+
+      try {
+        const json = b64DecodeUnicode(decodeURIComponent(raw));
+        const state = JSON.parse(json);
+        if (!state || typeof state !== 'object') throw new Error('invalid');
+        hydrateForm(state);
+        enterCustomerView();
+        return true;
+      } catch (err) {
+        showErrorView();
+        return true;
+      }
+    }
+
+    /* =========================================================
+       변경 감지: 미리보기 + 자동 저장
+       ========================================================= */
+    const DRAFT_KEY = 'jipsuni-quote-draft-v1';
+    let saveTimer = null;
+
+    function saveDraft() {
+      if (customerMode) return;
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(readState()));
+      } catch (e) {}
+    }
+
+    function onFormChanged() {
+      const preview = renderQuote();
+      updateLinkPreview();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraft, 300);
+      return preview;
+    }
+
+    function bindField(el) {
+      el.addEventListener('input', onFormChanged);
+      el.addEventListener('change', onFormChanged);
+    }
+
+    [els.customerName, els.customerPhone, els.siteAddress, els.workDate, els.quoteDate, els.quoteNo, els.notes]
+      .forEach(bindField);
+
+    /* ---------- 초기화 ---------- */
+    function loadOwnerDefaults() {
+      let state = null;
+      try {
+        const draft = localStorage.getItem(DRAFT_KEY);
+        if (draft) state = JSON.parse(draft);
+      } catch (e) { state = null; }
+
+      const today = todayISO();
+      if (!state || typeof state !== 'object') {
+        state = {
+          quoteNo: 'JS-' + today.replace(/-/g, '') + '-01',
+          date: today,
+          customer: '',
+          phone: '',
+          address: '',
+          workDate: '',
+          items: [{ name: '', qty: '', price: '' }],
+          notes: DEFAULT_NOTES
+        };
+      }
+      hydrateForm(state);
+      renderQuote();
+    }
+
+    /* ---------- 버튼 이벤트 ---------- */
+    $('addRowBtn').addEventListener('click', function () {
+      els.itemsEditor.appendChild(createItemRow());
+      onFormChanged();
+      const rows = els.itemsEditor.querySelectorAll('.item-row');
+      const last = rows[rows.length - 1];
+      if (last) last.querySelector('.item-name').focus();
+    });
+
+    $('presetBtns').addEventListener('click', function (e) {
+      const btn = e.target.closest('.preset-btn');
+      if (!btn) return;
+      const name = btn.getAttribute('data-name') || '';
+      // 입력 비어 있는 첫 행이 있으면 그 행에 채워 넣고, 없으면 새 행 추가
+      const rows = Array.from(els.itemsEditor.querySelectorAll('.item-row'));
+      const emptyRow = rows.find(function (r) {
+        return !r.querySelector('.item-name').value.trim() &&
+          !r.querySelector('.item-qty').value.trim() &&
+          !r.querySelector('.item-price').value.trim();
+      });
+      if (emptyRow) {
+        const nameEl = emptyRow.querySelector('.item-name');
+        nameEl.value = name;
+        onFormChanged();
+        emptyRow.querySelector('.item-qty').focus();
+      } else {
+        els.itemsEditor.appendChild(createItemRow({ name: name, qty: '', price: '' }));
+        onFormChanged();
+        const all = els.itemsEditor.querySelectorAll('.item-row');
+        all[all.length - 1].querySelector('.item-qty').focus();
+      }
+    });
+
+    $('copyLinkBtn').addEventListener('click', function () {
+      const link = buildQuoteLink();
+      els.linkInput.value = link;
+      els.openCustomerLink.href = link;
+      els.linkOutput.classList.add('show');
+      copyText(link, '견적서 링크가 복사되었어요. 고객에게 붙여넣어 보내세요.');
+    });
+
+    $('copyLinkAgainBtn').addEventListener('click', function () {
+      copyText(els.linkInput.value, '견적서 링크가 복사되었어요.');
+    });
+
+    function printQuote() {
+      // 미리보기 내용을 최신 상태로 맞춘 뒤 인쇄 대화상자 열기
+      renderQuote();
+      window.print();
+    }
+    $('printBtnForm').addEventListener('click', printQuote);
+    $('printBtnSide').addEventListener('click', printQuote);
+    $('printBtnCustomer').addEventListener('click', printQuote);
+
+    $('smsSendBtn').addEventListener('click', function () {
+      const preview = renderQuote();
+      const s = preview.state;
+      if (!s.phone || normalizePhoneForSms(s.phone).length < 9) {
+        showToast('고객 연락처를 먼저 입력해 주세요.');
+        els.customerPhone.focus();
+        return;
+      }
+      const link = buildQuoteLink();
+      els.linkInput.value = link;
+      els.openCustomerLink.href = link;
+      els.linkOutput.classList.add('show');
+
+      const body = buildSmsBody(s, preview.total);
+      window.location.href = 'sms:' + normalizePhoneForSms(s.phone) + '?body=' + encodeURIComponent(body);
+    });
+
+    $('resetBtn').addEventListener('click', function () {
+      if (!confirm('현재 입력한 내용을 모두 지우고 새 견적서를 시작할까요?')) return;
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      const today = todayISO();
+      hydrateForm({
+        quoteNo: 'JS-' + today.replace(/-/g, '') + '-01',
+        date: today,
+        customer: '',
+        phone: '',
+        address: '',
+        workDate: '',
+        items: [{ name: '', qty: '', price: '' }],
+        notes: DEFAULT_NOTES
+      });
+      els.linkOutput.classList.remove('show');
+      els.linkInput.value = '';
+      renderQuote();
+      showToast('새 견적서를 시작합니다.');
+    });
+
+    /* ---------- 시작 ---------- */
+    (function init() {
+      const isCustomer = initFromUrl();
+      if (!isCustomer) {
+        loadOwnerDefaults();
+        renderQuote();
+        saveDraft();
+      }
+    })();
+  </script>
+</body>
+</html>
